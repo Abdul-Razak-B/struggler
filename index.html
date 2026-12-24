@@ -1,0 +1,4728 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdul Razak — CSS Aspirant, CS Tutor &amp; Software Developer</title>
+  <meta name="description" content="Editorial luxury portfolio of Abdul Razak: CSS aspirant targeting PAS, Computer Science tutor (AKU-EB SSC/HSSC &amp; IBA Public School Sukkur context), and software developer." />
+  <meta property="og:title" content="Abdul Razak — CSS Aspirant, CS Tutor &amp; Software Developer" />
+  <meta property="og:description" content="CSS priorities &amp; subjects hub, Resource Drive syllabus folder, AKU-EB computer science tutoring tracks, developer projects, completed published papers, and WhatsApp consultation." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#1E1B4B" />
+
+  <!-- Inline SVG Favicon: AR Developer / Scholar Monogram -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E1B4B'/%3E%3Cstop offset='55%25' stop-color='%23312E81'/%3E%3Cstop offset='100%25' stop-color='%234338CA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='4.5' y='4.5' width='55' height='55' rx='12.5' fill='none' stroke='%23C7D2FE' stroke-opacity='0.35' stroke-width='1.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='25' font-weight='700' letter-spacing='-1' fill='%23F8FAFC'%3EAR%3C/text%3E%3C/svg%3E" />
+
+  <!-- Editorial Typography Pairing (Fraunces + Plus Jakarta Sans + JetBrains Mono) with graceful offline fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — LIGHT EDITORIAL LUXURY + DEEP INDIGO GRADIENT
+       ===================================================================== */
+    :root {
+      --indigo-950: #1E1B4B;
+      --indigo-900: #312E81;
+      --indigo-700: #4338CA;
+      --indigo-600: #4F46E5;
+      --indigo-500: #6366F1;
+      --indigo-200: #C7D2FE;
+      --indigo-100: #E0E7FF;
+      --indigo-50: #EEF2FF;
+
+      --surface-page: #F8FAFC;
+      --surface-tint: #EEF2FF;
+      --surface-card: #FFFFFF;
+      --surface-subtle: #F1F5F9;
+
+      --ink-900: #0F172A;
+      --ink-700: #334155;
+      --ink-600: #475569;
+      --ink-500: #526074;
+      --ink-on-dark: #F8FAFC;
+      --ink-on-dark-muted: #CBD5E1;
+
+      --border-hairline: rgba(30, 27, 75, 0.11);
+      --border-strong: rgba(49, 46, 129, 0.24);
+      --border-dark: rgba(224, 231, 255, 0.18);
+
+      --hero-gradient: linear-gradient(135deg, #1E1B4B 0%, #312E81 52%, #4338CA 100%);
+      --footer-gradient: linear-gradient(160deg, #1E1B4B 0%, #17153B 58%, #0F172A 100%);
+      --accent-gradient: linear-gradient(135deg, #1E1B4B 0%, #3730A3 62%, #4338CA 100%);
+
+      --shadow-card: 0 12px 32px -20px rgba(30, 27, 75, 0.24), 0 2px 6px -2px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 20px 44px -22px rgba(30, 27, 75, 0.34), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+      --shadow-floating: 0 24px 60px -18px rgba(15, 23, 42, 0.36);
+
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+
+      --container-max: 1200px;
+      --header-h: 72px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --duration-fast: 170ms;
+      --duration-med: 320ms;
+      --duration-slow: 620ms;
+    }
+
+    /* =====================================================================
+       2. RESET, ACCESSIBILITY & CUSTOM SCROLLBARS
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 20px);
+      background-color: var(--surface-page);
+      color: var(--ink-900);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+      scrollbar-width: thin;
+      scrollbar-color: var(--indigo-900) var(--indigo-50);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-page);
+      color: var(--ink-900);
+      font-size: 15.5px;
+      line-height: 1.65;
+      overflow-x: clip;
+      min-height: 100vh;
+    }
+
+    /* Custom Scrollbars matching deep indigo palette */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--indigo-50);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--indigo-950), var(--indigo-700));
+      border-radius: 999px;
+      border: 2px solid var(--indigo-50);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, var(--indigo-900), var(--indigo-600));
+    }
+
+    ::selection {
+      background-color: var(--indigo-100);
+      color: var(--indigo-950);
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--indigo-600);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .dark-surface :focus-visible {
+      outline-color: var(--indigo-200);
+    }
+
+    img, svg {
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 9999;
+      background: var(--indigo-950);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      transition: transform var(--duration-fast) var(--ease-out), top var(--duration-fast) var(--ease-out);
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 32px);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .display {
+      font-family: var(--font-display);
+      text-wrap: balance;
+      letter-spacing: -0.02em;
+    }
+
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 13px;
+      color: var(--ink-500);
+      line-height: 1.45;
+    }
+
+    .meta-line .sep {
+      color: var(--indigo-500);
+      opacity: 0.65;
+      user-select: none;
+    }
+
+    .dark-surface .meta-line {
+      color: var(--ink-on-dark-muted);
+    }
+
+    .dark-surface .meta-line .sep {
+      color: var(--indigo-200);
+      opacity: 0.7;
+    }
+
+    /* =====================================================================
+       3. DUAL-LAYER CUSTOM CURSOR (DESKTOP FINE POINTER ONLY)
+       ===================================================================== */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9500;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 220ms ease;
+    }
+
+    .cursor-dot {
+      width: 7px;
+      height: 7px;
+      margin-left: -3.5px;
+      margin-top: -3.5px;
+      border-radius: 50%;
+      background: var(--indigo-600);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.75);
+    }
+
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(67, 56, 202, 0.55);
+      background: rgba(99, 102, 241, 0.05);
+      transition:
+        opacity 220ms ease,
+        width 180ms var(--ease-out),
+        height 180ms var(--ease-out),
+        margin 180ms var(--ease-out),
+        border-color 180ms ease,
+        background-color 180ms ease;
+    }
+
+    .cursor-ring.is-hovering {
+      width: 50px;
+      height: 50px;
+      margin-left: -25px;
+      margin-top: -25px;
+      border-color: rgba(67, 56, 202, 0.85);
+      background: rgba(99, 102, 241, 0.11);
+    }
+
+    .cursor-ring.is-pressed {
+      width: 26px;
+      height: 26px;
+      margin-left: -13px;
+      margin-top: -13px;
+      background: rgba(67, 56, 202, 0.18);
+    }
+
+    .cursor-ring.is-on-dark {
+      border-color: rgba(224, 231, 255, 0.72);
+      background: rgba(224, 231, 255, 0.08);
+    }
+    .cursor-dot.is-on-dark {
+      background: #E0E7FF;
+      box-shadow: 0 0 0 1px rgba(30, 27, 75, 0.6);
+    }
+
+    body.has-custom-cursor .cursor-dot.is-visible,
+    body.has-custom-cursor .cursor-ring.is-visible {
+      opacity: 1;
+    }
+
+    @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+      .cursor-dot,
+      .cursor-ring {
+        display: none !important;
+      }
+    }
+
+    /* =====================================================================
+       4. READING PROGRESS BAR & STICKY 3-ZONE HEADER
+       ===================================================================== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--indigo-950), var(--indigo-600), #818CF8);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 1200;
+      pointer-events: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: rgba(248, 250, 252, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 28px -22px rgba(30, 27, 75, 0.45);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--indigo-950);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color var(--duration-fast) ease;
+    }
+
+    .brand-wordmark:hover {
+      color: var(--indigo-700);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-700);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-block: 6px;
+      transition: color var(--duration-fast) ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--indigo-700);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      transition: transform var(--duration-fast) var(--ease-out);
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--indigo-950);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+      color: var(--indigo-950);
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+    }
+
+    .mobile-menu-btn:hover {
+      background: var(--indigo-50);
+      border-color: var(--border-strong);
+    }
+
+    /* Mobile Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 1400;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(320px, 88vw);
+      height: 100vh;
+      height: 100dvh;
+      background: #FFFFFF;
+      border-left: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-floating);
+      z-index: 1410;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 24px 28px;
+      transform: translate3d(100%, 0, 0);
+      transition: transform 280ms var(--ease-out);
+    }
+    .mobile-drawer.is-open {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      padding-block: 20px;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink-900);
+      min-height: 46px;
+      transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+    }
+
+    .drawer-link:hover {
+      background: var(--indigo-50);
+      color: var(--indigo-700);
+    }
+
+    .drawer-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    /* =====================================================================
+       5. BUTTONS & INTERACTIVE SEGMENTED CONTROLS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition:
+        transform var(--duration-fast) var(--ease-out),
+        background-color var(--duration-fast) ease,
+        color var(--duration-fast) ease,
+        border-color var(--duration-fast) ease,
+        box-shadow var(--duration-fast) ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      background: var(--indigo-950);
+      color: #FFFFFF;
+      border-color: var(--indigo-950);
+    }
+    .btn-primary:hover {
+      background: var(--indigo-700);
+      border-color: var(--indigo-700);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -12px rgba(67, 56, 202, 0.7);
+    }
+
+    .btn-light {
+      background: #FFFFFF;
+      color: var(--indigo-950);
+      border-color: #FFFFFF;
+    }
+    .btn-light:hover {
+      background: var(--indigo-50);
+      border-color: var(--indigo-100);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px -14px rgba(15, 23, 42, 0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--indigo-950);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      background: var(--indigo-50);
+      border-color: var(--indigo-600);
+      color: var(--indigo-700);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border-color: rgba(224, 231, 255, 0.34);
+    }
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #FFFFFF;
+    }
+
+    .btn-text {
+      background: transparent;
+      border: none;
+      color: var(--indigo-700);
+      padding: 6px 2px;
+      min-height: 36px;
+      font-weight: 600;
+      font-size: 13.5px;
+      gap: 6px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-out);
+    }
+    .btn-text:hover {
+      color: var(--indigo-950);
+    }
+    .btn-text svg {
+      transition: transform var(--duration-fast) var(--ease-out);
+    }
+    .btn-text:hover svg {
+      transform: translateX(3px);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+      color: var(--ink-700);
+      transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+    }
+    .icon-btn:hover {
+      background: var(--indigo-50);
+      color: var(--indigo-950);
+      border-color: var(--border-strong);
+    }
+
+    /* Segmented Filter Controls */
+    .segmented-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      max-width: 100%;
+    }
+
+    .seg-btn {
+      min-height: 36px;
+      padding: 7px 14px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-700);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--indigo-950);
+    }
+
+    .seg-btn.is-active {
+      background: #FFFFFF;
+      color: var(--indigo-950);
+      font-weight: 600;
+      box-shadow: 0 2px 8px -2px rgba(30, 27, 75, 0.16);
+    }
+
+    /* =====================================================================
+       6. HERO SECTION — DEEP INDIGO LUXURY
+       ===================================================================== */
+    .hero {
+      position: relative;
+      background: var(--hero-gradient);
+      color: var(--ink-on-dark);
+      overflow: hidden;
+      padding-block: clamp(48px, 7vw, 88px) clamp(40px, 5vw, 64px);
+    }
+
+    /* Subtle architectural coordinate mesh (clean SVG background pattern, zero watermark text) */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 78% 28%, rgba(129, 140, 248, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 12% 85%, rgba(165, 180, 252, 0.14) 0%, transparent 42%),
+        linear-gradient(rgba(224, 231, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 231, 255, 0.05) 1px, transparent 1px);
+      background-size: auto, auto, 56px 56px, 56px 56px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: clamp(32px, 5vw, 64px);
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .hero-kicker {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--indigo-200);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 4.4vw, 3.85rem);
+      font-weight: 600;
+      line-height: 1.09;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      margin: 0;
+      max-width: 58ch;
+      font-size: clamp(1rem, 1.2vw, 1.12rem);
+      line-height: 1.68;
+      color: #E2E8F0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .hero-jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+      padding-top: 6px;
+      font-size: 13.5px;
+      color: var(--indigo-100);
+    }
+
+    .hero-jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-bottom: 1px solid rgba(224, 231, 255, 0.34);
+      padding-bottom: 2px;
+      transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+    }
+    .hero-jump-link:hover {
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    /* Hero Character Stage */
+    .hero-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(20px, 3vw, 30px);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(224, 231, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 28px 60px -24px rgba(15, 23, 42, 0.55);
+      min-height: 340px;
+    }
+
+    .hero-stage svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+    }
+
+    /* Full-width 4-column editorial strip directly below hero split */
+    .hero-strip {
+      margin-top: clamp(36px, 5vw, 56px);
+      padding-top: 26px;
+      border-top: 1px solid rgba(224, 231, 255, 0.2);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .strip-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .strip-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .strip-label {
+      font-size: 13px;
+      color: var(--ink-on-dark-muted);
+      line-height: 1.45;
+    }
+
+    /* =====================================================================
+       7. SECTION CHROME & CHARACTER HEADERS
+       ===================================================================== */
+    .section {
+      padding-block: clamp(56px, 7.5vw, 96px);
+      position: relative;
+    }
+
+    .section-tint {
+      background-color: var(--surface-tint);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-white {
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 148px;
+      gap: clamp(20px, 4vw, 48px);
+      align-items: end;
+      margin-bottom: clamp(32px, 4.5vw, 48px);
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--indigo-700);
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.65rem);
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--ink-900);
+      text-wrap: balance;
+    }
+
+    .section-desc {
+      margin: 12px 0 0;
+      max-width: 66ch;
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--ink-600);
+    }
+
+    .section-char-frame {
+      width: 148px;
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, #EEF2FF 0%, #FFFFFF 100%);
+      border: 1px solid var(--border-hairline);
+      padding: 10px;
+      justify-self: end;
+    }
+
+    .section-char-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .subsection {
+      margin-top: clamp(44px, 5.5vw, 68px);
+    }
+
+    .subsection-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 24px;
+      margin-bottom: 22px;
+    }
+
+    .subsection-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+      font-weight: 600;
+      color: var(--ink-900);
+      letter-spacing: -0.015em;
+    }
+
+    .subsection-note {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--ink-600);
+      max-width: 60ch;
+    }
+
+    .marks-summary {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--indigo-700);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Hoot Guide Active Section Highlight */
+    .is-tour-focus {
+      outline: 2.5px solid var(--indigo-500);
+      outline-offset: -3px;
+      box-shadow: inset 0 0 0 6px rgba(99, 102, 241, 0.08);
+    }
+
+    /* =====================================================================
+       8. GRIDS & SINGLE-ELEVATION CARDS
+       ===================================================================== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .priority-grid {
+      display: grid;
+      grid-template-columns: 1.45fr repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+      transition:
+        transform var(--duration-fast) var(--ease-out),
+        box-shadow var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) ease;
+      min-width: 0;
+    }
+
+    .card-interactive:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+
+    .card-primary-cadre {
+      background: var(--accent-gradient);
+      color: #FFFFFF;
+      border-color: rgba(224, 231, 255, 0.2);
+      grid-row: span 2;
+      justify-content: space-between;
+      padding: 28px;
+    }
+
+    .card-primary-cadre:hover {
+      border-color: rgba(224, 231, 255, 0.5);
+    }
+
+    .card-primary-cadre .card-title {
+      color: #FFFFFF;
+      font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+    }
+
+    .card-primary-cadre .card-body {
+      color: #E2E8F0;
+    }
+
+    .card-primary-cadre .card-meta {
+      color: var(--indigo-200);
+    }
+
+    .card-primary-cadre .btn-text {
+      color: #FFFFFF;
+    }
+    .card-primary-cadre .btn-text:hover {
+      color: var(--indigo-200);
+    }
+
+    .card-kicker {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--indigo-700);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink-900);
+    }
+
+    .card-body {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-600);
+      flex: 1;
+    }
+
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      margin-top: auto;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .card-primary-cadre .card-footer-row {
+      border-top-color: rgba(224, 231, 255, 0.2);
+    }
+
+    .marks-figure {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--indigo-950);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-primary-cadre .marks-figure {
+      color: #FFFFFF;
+    }
+
+    /* Drive & Syllabus Prominent Hub Band */
+    .drive-hub {
+      margin-top: clamp(44px, 5.5vw, 68px);
+      background: var(--hero-gradient);
+      color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: clamp(28px, 4vw, 44px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) auto;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow-hover);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drive-hub::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 92% 18%, rgba(165, 180, 252, 0.24) 0%, transparent 45%),
+        linear-gradient(rgba(224, 231, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 231, 255, 0.05) 1px, transparent 1px);
+      background-size: auto, 42px 42px, 42px 42px;
+      pointer-events: none;
+    }
+
+    .drive-hub-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drive-hub-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: #FFFFFF;
+      text-wrap: balance;
+    }
+
+    .drive-hub-desc {
+      margin: 0;
+      max-width: 60ch;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #E2E8F0;
+    }
+
+    .drive-hub-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    /* =====================================================================
+       9. DEVELOPER PROJECTS — VISUAL CARDS
+       ===================================================================== */
+    .project-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .project-preview {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #1E1B4B 0%, #312E81 65%, #4338CA 100%);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .project-preview svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 360ms var(--ease-out);
+    }
+
+    .project-card:hover .project-preview svg {
+      transform: scale(1.03);
+    }
+
+    .project-content {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .project-outcome {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--indigo-950);
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+      padding-top: 6px;
+      margin-top: auto;
+    }
+
+    /* =====================================================================
+       10. PUBLISHED PAPERS — ARCHIVAL EDITORIAL ROWS (COMPLETED ONLY)
+       ===================================================================== */
+    .paper-list {
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .paper-row {
+      padding-block: 28px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      transition: background-color var(--duration-fast) ease;
+    }
+
+    .paper-year {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--indigo-700);
+      font-variant-numeric: tabular-nums;
+      padding-top: 4px;
+    }
+
+    .paper-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .paper-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.18rem, 1.8vw, 1.4rem);
+      font-weight: 600;
+      line-height: 1.32;
+      color: var(--ink-900);
+    }
+
+    .paper-authors {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-700);
+    }
+
+    .paper-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+      padding-top: 6px;
+    }
+
+    .paper-abstract-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 260ms var(--ease-out), opacity 220ms ease;
+      opacity: 0;
+    }
+
+    .paper-abstract-wrap.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .paper-abstract-inner {
+      overflow: hidden;
+    }
+
+    .paper-abstract {
+      margin: 12px 0 2px;
+      padding: 16px 20px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink-700);
+      max-width: 72ch;
+    }
+
+    /* =====================================================================
+       11. INTERACTIVE LOCATION MAP TOGGLE
+       ===================================================================== */
+    .location-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .map-frame-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background: #E2E8F0;
+      min-height: 360px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-iframe {
+      width: 100%;
+      flex: 1;
+      min-height: 340px;
+      border: 0;
+      display: block;
+      background: var(--indigo-50);
+    }
+
+    .map-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 28px;
+      text-align: center;
+      background:
+        linear-gradient(rgba(67, 56, 202, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(67, 56, 202, 0.08) 1px, transparent 1px),
+        linear-gradient(135deg, #EEF2FF 0%, #F8FAFC 100%);
+      background-size: 32px 32px, 32px 32px, auto;
+    }
+
+    .map-fallback.is-visible {
+      display: flex;
+    }
+
+    .address-card {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+    }
+
+    .address-dl {
+      margin: 0;
+      display: grid;
+      gap: 14px;
+      padding-block: 16px;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .address-dl-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .address-dl dt {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-500);
+    }
+
+    .address-dl dd {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-900);
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       12. WHATSAPP-FIRST CONTACT & SOCIAL LINKS (NO EMAIL FORM)
+       ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .composer-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: clamp(24px, 3.5vw, 34px);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-700);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-page);
+      color: var(--ink-900);
+      font-size: 14.5px;
+      transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--indigo-600);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 98px;
+    }
+
+    .wa-preview {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-tint);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--indigo-950);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .contact-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .quick-presets {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preset-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-out);
+    }
+
+    .preset-btn:hover {
+      border-color: var(--indigo-500);
+      background: var(--indigo-50);
+      transform: translateX(3px);
+    }
+
+    .preset-btn strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink-900);
+    }
+
+    .preset-btn span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-600);
+    }
+
+    .socials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .social-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--indigo-600);
+      box-shadow: var(--shadow-card);
+    }
+
+    .social-card svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--indigo-700);
+    }
+
+    .social-card strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink-900);
+      line-height: 1.25;
+    }
+
+    .social-card span {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-500);
+    }
+
+    /* =====================================================================
+       13. HUGE LUXURY FOOTER
+       ===================================================================== */
+    .site-footer {
+      background: var(--footer-gradient);
+      color: var(--ink-on-dark);
+      padding-block: clamp(56px, 7vw, 84px) 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .site-footer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.22) 0%, transparent 40%),
+        linear-gradient(rgba(224, 231, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 231, 255, 0.04) 1px, transparent 1px);
+      background-size: auto, 64px 64px, 64px 64px;
+      pointer-events: none;
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.35fr repeat(3, minmax(0, 1fr));
+      gap: clamp(28px, 4vw, 48px);
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(224, 231, 255, 0.16);
+    }
+
+    .footer-brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-char-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-char-box {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(224, 231, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-brand-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .footer-brand-bio {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink-on-dark-muted);
+      max-width: 42ch;
+    }
+
+    .footer-col h3 {
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--indigo-200);
+      letter-spacing: 0.01em;
+    }
+
+    .footer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-list a,
+    .footer-list button {
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      font-size: 14px;
+      color: #E2E8F0;
+      transition: color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-list a:hover,
+    .footer-list button:hover {
+      color: #FFFFFF;
+      transform: translateX(2px);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* =====================================================================
+       14. FLOATING UTILITIES: HOOT GUIDE, BACK TO TOP, TOASTS & MODAL
+       ===================================================================== */
+    .hoot-trigger {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 1100;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 16px 0 10px;
+      border-radius: 999px;
+      background: var(--indigo-950);
+      color: #FFFFFF;
+      border: 1px solid rgba(224, 231, 255, 0.25);
+      box-shadow: var(--shadow-floating);
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform var(--duration-fast) var(--ease-out), background-color var(--duration-fast) ease;
+    }
+
+    .hoot-trigger:hover {
+      background: var(--indigo-700);
+      transform: translateY(-2px);
+    }
+
+    .hoot-panel {
+      position: fixed;
+      left: 20px;
+      bottom: 76px;
+      width: min(340px, calc(100vw - 40px));
+      z-index: 1150;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-floating);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translate3d(0, 14px, 0) scale(0.97);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 240ms var(--ease-out), opacity 200ms ease;
+    }
+
+    .hoot-panel.is-open {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .hoot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hoot-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      color: var(--indigo-950);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hoot-step-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--ink-700);
+    }
+
+    .hoot-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .hoot-shortcuts {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-500);
+    }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1100;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--indigo-950);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-floating);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 240ms var(--ease-out), background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: var(--indigo-950);
+      color: #FFFFFF;
+      border-color: var(--indigo-950);
+    }
+
+    /* Toast Queue */
+    .toast-region {
+      position: fixed;
+      top: calc(var(--header-h) + 14px);
+      right: 20px;
+      z-index: 1600;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(360px, calc(100vw - 40px));
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+      background: var(--indigo-950);
+      color: #FFFFFF;
+      border: 1px solid rgba(224, 231, 255, 0.22);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-floating);
+      padding: 13px 16px 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      animation: toast-in 260ms var(--ease-out) forwards;
+    }
+
+    .toast.is-leaving {
+      animation: toast-out 200ms ease forwards;
+    }
+
+    .toast-tone-info { background: var(--indigo-950); }
+    .toast-tone-success { background: #1E3A2F; border-color: rgba(167, 243, 208, 0.28); }
+    .toast-tone-warn { background: #3B2710; border-color: rgba(253, 230, 138, 0.3); }
+
+    .toast-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toast-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .toast-msg {
+      margin-top: 2px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #E2E8F0;
+    }
+
+    .toast-close {
+      background: none;
+      border: 0;
+      color: #CBD5E1;
+      padding: 2px;
+      line-height: 1;
+      border-radius: 4px;
+    }
+    .toast-close:hover {
+      color: #FFFFFF;
+    }
+
+    .toast-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      background: rgba(165, 180, 252, 0.72);
+      transform-origin: 0 50%;
+      animation: toast-bar 3600ms linear forwards;
+    }
+
+    @keyframes toast-in {
+      from { opacity: 0; transform: translate3d(20px, -6px, 0) scale(0.97); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes toast-out {
+      to { opacity: 0; transform: translate3d(18px, 0, 0) scale(0.96); }
+    }
+    @keyframes toast-bar {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    /* Animated Accessible Modal Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: min(620px, 100%);
+      max-height: min(86vh, 760px);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-floating);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translate3d(0, 22px, 0) scale(0.96);
+      transition: transform 260ms var(--ease-out);
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .modal-header {
+      padding: 22px 24px 18px;
+      background: var(--surface-tint);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-title {
+      margin: 4px 0 0;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      line-height: 1.25;
+      color: var(--indigo-950);
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--ink-700);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-body ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .modal-code-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--indigo-950);
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .modal-footer {
+      padding: 16px 24px 20px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       15. REVEAL TRANSITIONS & IDLE CHARACTER BREATHING
+       ===================================================================== */
+    .reveal {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out);
+    }
+
+    .js-ready .reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+    }
+
+    .js-ready .reveal.is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @keyframes idle-breathe {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -4px, 0); }
+    }
+
+    .char-breathe {
+      transform-origin: center;
+      animation: idle-breathe 4.8s ease-in-out infinite;
+    }
+
+    .char-breathe-slow {
+      transform-origin: center;
+      animation: idle-breathe 6.2s ease-in-out infinite;
+    }
+
+    .char-track {
+      transform-box: fill-box;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    /* =====================================================================
+       16. RESPONSIVE BREAKPOINTS (320px TO DESKTOP)
+       ===================================================================== */
+    @media (max-width: 1060px) {
+      .priority-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .card-primary-cadre {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .desktop-nav {
+        display: none;
+      }
+      .header-primary-desktop {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .hero-grid,
+      .location-grid,
+      .contact-grid,
+      .drive-hub {
+        grid-template-columns: 1fr;
+      }
+      .drive-hub-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .hero-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .section-header-grid {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+      .section-char-frame {
+        justify-self: start;
+        width: 124px;
+        height: 112px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --header-h: 64px;
+      }
+      .grid-3,
+      .grid-2,
+      .priority-grid,
+      .form-row-2,
+      .socials-grid,
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+      .card-primary-cadre {
+        grid-column: span 1;
+      }
+      .paper-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .hero-stage {
+        min-height: 260px;
+      }
+      .hoot-trigger {
+        left: 14px;
+        bottom: 14px;
+        height: 40px;
+        padding: 0 12px 0 8px;
+      }
+      .back-to-top {
+        right: 14px;
+        bottom: 14px;
+        width: 40px;
+        height: 40px;
+      }
+      .btn {
+        min-height: 44px;
+      }
+      .drive-hub-actions {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .hero-strip {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .segmented-bar {
+        width: 100%;
+      }
+      .seg-btn {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .js-ready .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .char-breathe,
+      .char-breathe-slow {
+        animation: none !important;
+      }
+    }
+
+    /* =====================================================================
+       17. PRINT STYLESHEET — CLEAN INSTITUTIONAL CV OUTPUT
+       ===================================================================== */
+    @media print {
+      @page {
+        margin: 14mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 11pt;
+      }
+      .site-header,
+      .scroll-progress,
+      .cursor-dot,
+      .cursor-ring,
+      .hoot-trigger,
+      .hoot-panel,
+      .back-to-top,
+      .toast-region,
+      .modal-backdrop,
+      .mobile-drawer,
+      .drawer-backdrop,
+      .segmented-bar,
+      .map-iframe,
+      .composer-card button,
+      .drive-hub-actions button {
+        display: none !important;
+      }
+      .hero,
+      .drive-hub,
+      .card-primary-cadre,
+      .site-footer {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+      .hero::before,
+      .drive-hub::before,
+      .site-footer::before {
+        display: none !important;
+      }
+      .hero-title,
+      .strip-value,
+      .drive-hub-title,
+      .card-primary-cadre .card-title,
+      .footer-brand-name,
+      .footer-col h3,
+      .footer-list a {
+        color: #0F172A !important;
+      }
+      .hero-lead,
+      .hero-kicker,
+      .strip-label,
+      .drive-hub-desc,
+      .card-primary-cadre .card-body,
+      .footer-brand-bio,
+      .footer-bottom {
+        color: #334155 !important;
+      }
+      .section {
+        padding-block: 18pt !important;
+      }
+      .card,
+      .paper-row,
+      .address-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+      }
+      .paper-abstract-wrap {
+        grid-template-rows: 1fr !important;
+        opacity: 1 !important;
+      }
+      .js-ready .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .map-fallback {
+        display: flex !important;
+        position: static !important;
+        min-height: 120px;
+      }
+      .hero-stage {
+        border-color: #CBD5E1 !important;
+        background: #F8FAFC !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Dual-Layer Custom Cursor (Desktop fine pointer only) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Sticky 3-Zone Top Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-wordmark" data-cursor="link">Abdul Razak</a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#academics" class="nav-link" data-nav="academics">Academics</a>
+        <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+        <a href="#publications" class="nav-link" data-nav="publications">Papers</a>
+        <a href="#location" class="nav-link" data-nav="location">Location</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary btn-sm header-primary-desktop" data-cursor="button">WhatsApp</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="brand-wordmark">Abdul Razak</span>
+      <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Close navigation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-links" aria-label="Mobile navigation">
+      <a href="#hero" class="drawer-link">Overview</a>
+      <a href="#academics" class="drawer-link">CSS Priorities &amp; Subjects</a>
+      <a href="#drive-hub" class="drawer-link">Resource Drive &amp; Syllabus</a>
+      <a href="#projects" class="drawer-link">Developer Projects</a>
+      <a href="#publications" class="drawer-link">Published Papers</a>
+      <a href="#location" class="drawer-link">Location Map</a>
+      <a href="#contact" class="drawer-link">WhatsApp Contact</a>
+    </nav>
+    <div class="drawer-footer">
+      <a href="#" id="drawer-wa-link" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+      <button type="button" class="btn btn-outline" id="drawer-hoot-btn">Launch Hoot Guide</button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- =================================================================
+         1. HUGE LUXURY HERO SECTION
+         ================================================================= -->
+    <section class="hero dark-surface" id="hero" data-tour="hero">
+      <div class="container hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-kicker" id="hero-kicker">CSS Aspirant · Computer Science Educator · Software Developer</div>
+            <h1 class="hero-title" id="hero-title">Engineering clarity for code, classrooms, and civil service.</h1>
+            <p class="hero-lead" id="hero-lead">
+              Portfolio and academic hub of Abdul Razak — preparing for the Central Superior Services examination with a Pakistan Administrative Service focus, mentoring AKU-EB SSC/HSSC Computer Science learners (IBA Public School Sukkur context), and building dependable web platforms.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-light" id="hero-wa-cta" data-cursor="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                WhatsApp Consultation
+              </a>
+              <a href="#projects" class="btn btn-outline-light" data-cursor="button">Explore Projects</a>
+            </div>
+            <div class="hero-jump-links" aria-label="Quick section links">
+              <a href="#academics" class="hero-jump-link">CSS Priorities</a>
+              <a href="#optional-subjects" class="hero-jump-link">Subject Combination</a>
+              <a href="#drive-hub" class="hero-jump-link">Syllabus &amp; Resource Drive</a>
+            </div>
+          </div>
+
+          <!-- Cursor-Reactive Hero Character: The Scholar-Architect -->
+          <div class="hero-stage" aria-hidden="true">
+            <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg" data-char="hero">
+              <defs>
+                <linearGradient id="h-desk" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E0E7FF" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#818CF8" stop-opacity="0.06" />
+                </linearGradient>
+                <linearGradient id="h-coat" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#EEF2FF" />
+                  <stop offset="100%" stop-color="#C7D2FE" />
+                </linearGradient>
+                <linearGradient id="h-skin" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FDE68A" />
+                  <stop offset="100%" stop-color="#F5C98E" />
+                </linearGradient>
+              </defs>
+
+              <!-- Orbital blueprint rings -->
+              <circle cx="180" cy="156" r="126" stroke="#C7D2FE" stroke-opacity="0.2" stroke-dasharray="4 6" />
+              <circle cx="180" cy="156" r="98" stroke="#E0E7FF" stroke-opacity="0.16" />
+
+              <!-- Floating editorial folio planes (parallax) -->
+              <g class="char-track" data-track-x="-10" data-track-y="-8" data-track-rot="-2">
+                <rect x="34" y="64" width="66" height="84" rx="8" fill="#FFFFFF" fill-opacity="0.12" stroke="#E0E7FF" stroke-opacity="0.4" />
+                <line x1="46" y1="84" x2="86" y2="84" stroke="#E0E7FF" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" />
+                <line x1="46" y1="98" x2="78" y2="98" stroke="#C7D2FE" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" />
+                <line x1="46" y1="112" x2="84" y2="112" stroke="#C7D2FE" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+                <rect x="46" y="124" width="24" height="10" rx="3" fill="#818CF8" fill-opacity="0.6" />
+              </g>
+
+              <g class="char-track" data-track-x="11" data-track-y="-9" data-track-rot="2.2">
+                <rect x="260" y="54" width="72" height="60" rx="8" fill="#FFFFFF" fill-opacity="0.12" stroke="#E0E7FF" stroke-opacity="0.4" />
+                <path d="M276 76 L269 84 L276 92" stroke="#E0E7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M312 76 L319 84 L312 92" stroke="#E0E7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="298" y1="73" x2="290" y2="95" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round" />
+              </g>
+
+              <!-- Base Desk Slab -->
+              <rect x="64" y="252" width="232" height="22" rx="11" fill="url(#h-desk)" stroke="#E0E7FF" stroke-opacity="0.28" />
+              <!-- Open laptop edge on desk -->
+              <g class="char-track" data-track-x="-3" data-track-y="2">
+                <path d="M108 252 L118 220 H242 L252 252 Z" fill="#1E1B4B" stroke="#C7D2FE" stroke-opacity="0.55" stroke-width="1.5" />
+                <circle cx="180" cy="236" r="4" fill="#A5B4FC" fill-opacity="0.7" />
+              </g>
+
+              <!-- Character Body (Breathing) -->
+              <g class="char-breathe">
+                <!-- Shoulders / Academic Blazer -->
+                <path d="M114 252 C114 202 142 184 180 184 C218 184 246 202 246 252 Z" fill="url(#h-coat)" />
+                <!-- Collar / Tie Accent -->
+                <path d="M164 185 L180 214 L196 185 Z" fill="#312E81" />
+                <path d="M175 186 L180 198 L185 186 Z" fill="#E0E7FF" />
+                <rect x="177" y="198" width="6" height="20" rx="2" fill="#6366F1" />
+
+                <!-- Right hand holding compass / stylus -->
+                <g class="char-track" data-track-x="6" data-track-y="5" data-track-rot="6">
+                  <line x1="238" y1="224" x2="266" y2="176" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round" />
+                  <polygon points="266,176 261,188 270,186" fill="#C7D2FE" />
+                  <circle cx="238" cy="224" r="9" fill="url(#h-skin)" />
+                </g>
+
+                <!-- Neck -->
+                <rect x="169" y="164" width="22" height="24" rx="10" fill="url(#h-skin)" />
+
+                <!-- Head Group (Tracks cursor) -->
+                <g class="char-track" data-track-x="6" data-track-y="4" data-track-rot="3.5">
+                  <!-- Hair silhouette -->
+                  <path d="M138 134 C138 94 222 94 222 134 L222 142 C214 114 146 114 138 142 Z" fill="#0F172A" />
+                  <!-- Ears -->
+                  <circle cx="139" cy="144" r="8" fill="#F5C98E" />
+                  <circle cx="221" cy="144" r="8" fill="#F5C98E" />
+                  <!-- Face -->
+                  <rect x="142" y="106" width="76" height="72" rx="34" fill="url(#h-skin)" />
+                  <!-- Hair crest -->
+                  <path d="M142 128 C144 96 200 84 220 118 C206 108 164 108 142 128 Z" fill="#1E1B4B" />
+
+                  <!-- Minimalist Scholar Beard line -->
+                  <path d="M150 156 C152 174 208 174 210 156" fill="none" stroke="#1E1B4B" stroke-opacity="0.32" stroke-width="5" stroke-linecap="round" />
+
+                  <!-- Spectacles Frame -->
+                  <rect x="150" y="128" width="24" height="19" rx="7" fill="#EEF2FF" fill-opacity="0.28" stroke="#1E1B4B" stroke-width="2.5" />
+                  <rect x="186" y="128" width="24" height="19" rx="7" fill="#EEF2FF" fill-opacity="0.28" stroke="#1E1B4B" stroke-width="2.5" />
+                  <line x1="174" y1="137" x2="186" y2="137" stroke="#1E1B4B" stroke-width="2.5" />
+
+                  <!-- Tracking Pupils -->
+                  <g class="char-track" data-track-x="4.5" data-track-y="3">
+                    <circle cx="162" cy="137.5" r="3.4" fill="#1E1B4B" />
+                    <circle cx="198" cy="137.5" r="3.4" fill="#1E1B4B" />
+                    <circle cx="163.3" cy="136.2" r="1.1" fill="#FFFFFF" />
+                    <circle cx="199.3" cy="136.2" r="1.1" fill="#FFFFFF" />
+                  </g>
+
+                  <!-- Eyebrows -->
+                  <path d="M152 121 Q162 117 172 121" stroke="#1E1B4B" stroke-width="2.4" stroke-linecap="round" fill="none" />
+                  <path d="M188 121 Q198 117 208 121" stroke="#1E1B4B" stroke-width="2.4" stroke-linecap="round" fill="none" />
+
+                  <!-- Subtle Calm Smile -->
+                  <path d="M171 158 Q180 165 189 158" stroke="#1E1B4B" stroke-width="2.2" stroke-linecap="round" fill="none" />
+                </g>
+              </g>
+
+              <!-- Floating geometric diamond / star accents -->
+              <g class="char-track" data-track-x="-8" data-track-y="7">
+                <path d="M76 208 L80 218 L90 222 L80 226 L76 236 L72 226 L62 222 L72 218 Z" fill="#C7D2FE" fill-opacity="0.72" />
+              </g>
+              <g class="char-track" data-track-x="7" data-track-y="6">
+                <circle cx="290" cy="196" r="5" fill="#A5B4FC" fill-opacity="0.75" />
+                <circle cx="272" cy="144" r="2.8" fill="#E0E7FF" fill-opacity="0.8" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Full-width 4-Column Summary Strip below Hero Split -->
+        <div class="hero-strip" id="hero-strip"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         2. CSS GROUP PRIORITIES & SUBJECTS HUB
+         ================================================================= -->
+    <section class="section" id="academics" data-tour="academics">
+      <div class="container">
+        <div class="section-header-grid reveal">
+          <div>
+            <div class="section-kicker">Academic Architecture &amp; Mentorship</div>
+            <h2 class="section-title">CSS Group Priorities &amp; Subjects Hub</h2>
+            <p class="section-desc">
+              Structured preparation anchored in the Pakistan Administrative Service target priority alongside our 4-member study circle, paired with Computer Science tutoring aligned to AKU-EB SSC/HSSC standards and IBA Public School Sukkur classroom rigor.
+            </p>
+          </div>
+          <!-- Cursor-Reactive Character: The Owl Cartographer -->
+          <div class="section-char-frame" aria-hidden="true">
+            <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" data-char="academics">
+              <!-- Stack of constitutional books -->
+              <rect x="20" y="88" width="80" height="10" rx="3" fill="#312E81" />
+              <rect x="26" y="79" width="68" height="9" rx="3" fill="#4338CA" />
+              <g class="char-breathe">
+                <!-- Owl Body -->
+                <ellipse cx="60" cy="60" rx="24" ry="23" fill="#1E1B4B" />
+                <ellipse cx="60" cy="66" rx="15" ry="14" fill="#EEF2FF" />
+                <!-- Subtle feather chevrons -->
+                <path d="M54 62 Q60 66 66 62" stroke="#C7D2FE" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M55 69 Q60 72 65 69" stroke="#C7D2FE" stroke-width="1.6" stroke-linecap="round" />
+                <!-- Wing tip reacts slightly -->
+                <g class="char-track" data-track-x="-3" data-track-y="2" data-track-rot="-5">
+                  <path d="M37 56 C32 64 34 73 43 74 C44 66 42 58 37 56 Z" fill="#312E81" />
+                </g>
+                <g class="char-track" data-track-x="3" data-track-y="2" data-track-rot="5">
+                  <path d="M83 56 C88 64 86 73 77 74 C76 66 78 58 83 56 Z" fill="#312E81" />
+                </g>
+                <!-- Head + Ear tufts + Mortarboard -->
+                <g class="char-track" data-track-x="4" data-track-y="3" data-track-rot="5">
+                  <path d="M38 35 L46 25 L52 35 Z" fill="#1E1B4B" />
+                  <path d="M82 35 L74 25 L68 35 Z" fill="#1E1B4B" />
+                  <ellipse cx="60" cy="40" rx="22" ry="16" fill="#312E81" />
+                  <!-- Mortarboard cap -->
+                  <polygon points="60,11 86,21 60,30 34,21" fill="#4338CA" stroke="#1E1B4B" stroke-width="1" />
+                  <line x1="86" y1="21" x2="88" y2="33" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" />
+                  <!-- Eyes -->
+                  <circle cx="51" cy="40" r="7.5" fill="#FFFFFF" />
+                  <circle cx="69" cy="40" r="7.5" fill="#FFFFFF" />
+                  <g class="char-track" data-track-x="3" data-track-y="2.5">
+                    <circle cx="51" cy="40" r="3.4" fill="#0F172A" />
+                    <circle cx="69" cy="40" r="3.4" fill="#0F172A" />
+                    <circle cx="52.2" cy="38.8" r="1.1" fill="#FFFFFF" />
+                    <circle cx="70.2" cy="38.8" r="1.1" fill="#FFFFFF" />
+                  </g>
+                  <!-- Beak -->
+                  <polygon points="60,44 56,50 64,50" fill="#F59E0B" />
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- CSS Group Priorities -->
+        <div class="subsection" style="margin-top: 0;">
+          <div class="subsection-head">
+            <div>
+              <h3 class="subsection-title">01. CSS Group Priorities (Target Cadre)</h3>
+              <p class="subsection-note">Ordered allocation preference calibrated with the 4-member study circle; select any cadre card for full mandate notes.</p>
+            </div>
+            <span class="marks-summary">Primary Target · PAS</span>
+          </div>
+          <div class="priority-grid reveal" id="css-priorities-grid"></div>
+        </div>
+
+        <!-- CSS Compulsory Subjects (600 Marks) -->
+        <div class="subsection">
+          <div class="subsection-head">
+            <div>
+              <h3 class="subsection-title">02. CSS Compulsory Subjects</h3>
+              <p class="subsection-note">All six foundational papers totaling 600 written marks.</p>
+            </div>
+            <span class="marks-summary" id="compulsory-marks-total">6 Papers · 600 Marks</span>
+          </div>
+          <div class="grid-3 reveal" id="compulsory-grid"></div>
+        </div>
+
+        <!-- CSS Optional Subjects (600 Marks — Filterable) -->
+        <div class="subsection" id="optional-subjects">
+          <div class="subsection-head">
+            <div>
+              <h3 class="subsection-title">03. CSS Optional Subjects</h3>
+              <p class="subsection-note">Balanced scoring combination aligned to Computer Science and governance.</p>
+            </div>
+            <div class="marks-summary" id="optional-marks-total">Showing 600 / 600 Marks</div>
+          </div>
+          <div class="segmented-bar" id="optional-filters" role="tablist" aria-label="Filter CSS optional subjects by group" style="margin-bottom: 20px;"></div>
+          <div class="grid-3 reveal" id="optional-grid"></div>
+        </div>
+
+        <!-- Teaching & Tutoring Tracks -->
+        <div class="subsection" id="tutoring-tracks">
+          <div class="subsection-head">
+            <div>
+              <h3 class="subsection-title">04. Teaching &amp; Tutoring Tracks</h3>
+              <p class="subsection-note">Structured instruction for AKU-EB SSC/HSSC cohorts, university CS fundamentals, and CSS aspirants.</p>
+            </div>
+            <div class="segmented-bar" id="tutoring-filters" role="tablist" aria-label="Filter tutoring tracks"></div>
+          </div>
+          <div class="grid-3 reveal" id="tutoring-grid"></div>
+        </div>
+
+        <!-- Resource Drive & Syllabus Hub -->
+        <div class="drive-hub dark-surface reveal" id="drive-hub" data-tour="drive">
+          <div class="drive-hub-content">
+            <div class="meta-line">
+              <span>Resource Repository</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>Notes, Past Papers &amp; Syllabus</span>
+            </div>
+            <h3 class="drive-hub-title">Resource Drive &amp; Official Syllabus Hub</h3>
+            <p class="drive-hub-desc">
+              Access curated notes, structured topic outlines, CS lab manuals, and study-circle briefings in one shared Google Drive directory. <strong>The complete syllabus is housed inside the same folder</strong> so learners and aspirants never have to chase scattered links.
+            </p>
+          </div>
+          <div class="drive-hub-actions">
+            <a href="https://drive.google.com/drive/folders/1yMvNqess8ZZtSDnA4DakD5K0si2AMRgZ?usp=sharing" id="drive-open-link" class="btn btn-light" target="_blank" rel="noopener noreferrer" data-cursor="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              Open Drive Folder
+            </a>
+            <button type="button" class="btn btn-outline-light" id="drive-copy-btn" data-cursor="button">Copy Folder Link</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. DEVELOPER PROJECTS
+         ================================================================= -->
+    <section class="section section-tint" id="projects" data-tour="projects">
+      <div class="container">
+        <div class="section-header-grid reveal">
+          <div>
+            <div class="section-kicker">Software Engineering &amp; EdTech Builds</div>
+            <h2 class="section-title">Developer Projects</h2>
+            <p class="section-desc">
+              Selected web platforms, classroom tools, and practical lab portals engineered for clarity, speed, and dependable academic workflows.
+            </p>
+          </div>
+          <!-- Cursor-Reactive Character: The Systems Craftsperson -->
+          <div class="section-char-frame" aria-hidden="true">
+            <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" data-char="projects">
+              <g class="char-breathe-slow">
+                <!-- Antenna -->
+                <g class="char-track" data-track-x="2" data-track-y="-2" data-track-rot="8">
+                  <line x1="60" y1="14" x2="60" y2="26" stroke="#4338CA" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="60" cy="12" r="3.5" fill="#6366F1" />
+                </g>
+                <!-- Head chassis -->
+                <g class="char-track" data-track-x="4" data-track-y="2.5" data-track-rot="3">
+                  <rect x="30" y="25" width="60" height="38" rx="12" fill="#1E1B4B" />
+                  <rect x="36" y="31" width="48" height="26" rx="8" fill="#312E81" />
+                  <!-- Tracking optics -->
+                  <g class="char-track" data-track-x="3.5" data-track-y="2.5">
+                    <rect x="44" y="39" width="11" height="10" rx="5" fill="#C7D2FE" />
+                    <rect x="65" y="39" width="11" height="10" rx="5" fill="#C7D2FE" />
+                    <circle cx="49.5" cy="44" r="2.2" fill="#1E1B4B" />
+                    <circle cx="70.5" cy="44" r="2.2" fill="#1E1B4B" />
+                  </g>
+                </g>
+                <!-- Torso -->
+                <rect x="38" y="66" width="44" height="28" rx="8" fill="#FFFFFF" stroke="#312E81" stroke-width="2" />
+                <line x1="48" y1="77" x2="72" y2="77" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="48" y1="84" x2="64" y2="84" stroke="#C7D2FE" stroke-width="2.5" stroke-linecap="round" />
+                <!-- Articulated drafting arm -->
+                <g class="char-track" data-track-x="5" data-track-y="4" data-track-rot="-6">
+                  <path d="M82 74 L98 62 L104 70" stroke="#312E81" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  <circle cx="104" cy="70" r="3" fill="#4338CA" />
+                </g>
+                <g class="char-track" data-track-x="-3" data-track-y="3" data-track-rot="5">
+                  <path d="M38 74 L24 82 L18 76" stroke="#312E81" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  <circle cx="18" cy="76" r="3" fill="#6366F1" />
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:24px;">
+          <div class="segmented-bar" id="project-filters" role="tablist" aria-label="Filter projects by category"></div>
+          <span class="marks-summary" id="project-count">4 Projects</span>
+        </div>
+
+        <div class="grid-2 reveal" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. PUBLISHED PAPERS — COMPLETED WORKS ONLY
+         ================================================================= -->
+    <section class="section section-white" id="publications" data-tour="publications">
+      <div class="container">
+        <div class="section-header-grid reveal">
+          <div>
+            <div class="section-kicker">Peer-Reviewed Archive · Completed Works Only</div>
+            <h2 class="section-title">Published Papers</h2>
+            <p class="section-desc">
+              A strict record showing only completed, formally published papers. Drafts, working preprints, and manuscripts under review are excluded by rule.
+            </p>
+          </div>
+          <!-- Cursor-Reactive Character: The Archival Scribe -->
+          <div class="section-char-frame" aria-hidden="true">
+            <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" data-char="publications">
+              <g class="char-breathe">
+                <!-- Open Monograph -->
+                <path d="M20 74 C36 66 52 68 60 76 C68 68 84 66 100 74 V92 C84 84 68 86 60 94 C52 86 36 84 20 92 Z" fill="#EEF2FF" stroke="#312E81" stroke-width="2" stroke-linejoin="round" />
+                <line x1="60" y1="76" x2="60" y2="94" stroke="#312E81" stroke-width="1.8" />
+                <!-- Archival Owl Crest Head -->
+                <g class="char-track" data-track-x="4" data-track-y="2.5" data-track-rot="3">
+                  <circle cx="60" cy="40" r="21" fill="#1E1B4B" />
+                  <circle cx="52" cy="39" r="6" fill="#FFFFFF" />
+                  <circle cx="68" cy="39" r="6" fill="#FFFFFF" />
+                  <g class="char-track" data-track-x="2.5" data-track-y="2">
+                    <circle cx="52" cy="39" r="2.5" fill="#1E1B4B" />
+                    <circle cx="68" cy="39" r="2.5" fill="#1E1B4B" />
+                  </g>
+                  <polygon points="60,43 56.5,48.5 63.5,48.5" fill="#F59E0B" />
+                </g>
+                <!-- Floating scholarly magnifying lens -->
+                <g class="char-track" data-track-x="-6" data-track-y="-4" data-track-rot="-8">
+                  <circle cx="30" cy="46" r="8.5" fill="#EEF2FF" fill-opacity="0.7" stroke="#4338CA" stroke-width="2.2" />
+                  <line x1="24" y1="52" x2="18" y2="59" stroke="#312E81" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+                <!-- Floating nib -->
+                <g class="char-track" data-track-x="6" data-track-y="-5" data-track-rot="6">
+                  <path d="M90 54 L99 30 L105 34 L94 56 Z" fill="#4338CA" />
+                  <circle cx="98" cy="43" r="1.4" fill="#FFFFFF" />
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+          <div class="meta-line">
+            <span>Filter Rule: Completed &amp; Published</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span id="pub-count" class="tabular">0 works displayed</span>
+          </div>
+          <span class="meta-line">Click any entry to inspect abstract or copy BibTeX citation.</span>
+        </div>
+
+        <div class="paper-list reveal" id="publications-list"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. INTERACTIVE LOCATION MAP TOGGLE
+         ================================================================= -->
+    <section class="section" id="location" data-tour="location">
+      <div class="container">
+        <div class="subsection-head reveal" style="margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border-hairline);">
+          <div>
+            <div class="section-kicker">Academic &amp; Personal Base</div>
+            <h2 class="section-title">Location Map</h2>
+            <p class="section-desc">Switch between Current Address and Home Address to view coordinates, landmarks, and copy the full address in one click.</p>
+          </div>
+          <div class="segmented-bar" role="tablist" aria-label="Toggle between current address and home address" id="location-toggle">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-loc="current">Current Address</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-loc="home">Home Address</button>
+          </div>
+        </div>
+
+        <div class="location-grid reveal">
+          <div class="map-frame-card">
+            <iframe
+              id="location-map-iframe"
+              class="map-iframe"
+              title="Interactive map showing selected address"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              sandbox="allow-scripts allow-same-origin"
+            ></iframe>
+            <div class="map-fallback" id="map-fallback">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <strong id="fallback-title" style="color:var(--indigo-950); font-family:var(--font-display); font-size:1.15rem;">Location Coordinates</strong>
+              <span id="fallback-coords" class="mono" style="color:var(--indigo-700); font-size:13.5px;">27.7052° N, 68.8574° E</span>
+              <span id="fallback-note" style="font-size:13px; color:var(--ink-600); max-width:34ch;">Map embed unavailable offline. Use the coordinates above or open directly in your maps app.</span>
+            </div>
+          </div>
+
+          <div class="address-card">
+            <div>
+              <div class="card-kicker" id="addr-type-label">Current Address</div>
+              <h3 class="display" id="addr-heading" style="margin:6px 0 0; font-size:1.45rem; color:var(--ink-900);">Sukkur, Sindh</h3>
+            </div>
+            <dl class="address-dl">
+              <div class="address-dl-row">
+                <dt>Address</dt>
+                <dd id="addr-line">—</dd>
+              </div>
+              <div class="address-dl-row">
+                <dt>Context / Landmark</dt>
+                <dd id="addr-landmark">—</dd>
+              </div>
+              <div class="address-dl-row">
+                <dt>Coordinates</dt>
+                <dd id="addr-coords" class="mono">—</dd>
+              </div>
+            </dl>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:auto;">
+              <button type="button" class="btn btn-primary" id="copy-address-btn" data-cursor="button">Copy Address</button>
+              <a href="#" class="btn btn-outline" id="open-maps-link" target="_blank" rel="noopener noreferrer" data-cursor="button">Open in Maps</a>
+              <button type="button" class="btn btn-outline btn-sm" id="toggle-map-view-btn" style="min-height:42px;">Coordinates View</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. WHATSAPP-FIRST CONTACT & SOCIAL LINKS (NO EMAIL FORM)
+         ================================================================= -->
+    <section class="section section-tint" id="contact" data-tour="contact">
+      <div class="container">
+        <div class="subsection-head reveal" style="margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--border-hairline);">
+          <div>
+            <div class="section-kicker">Direct Consultation · WhatsApp Only</div>
+            <h2 class="section-title">Start a Conversation</h2>
+            <p class="section-desc">Compose a structured inquiry and launch it straight in WhatsApp — no email forms, inbox delays, or automated ticketing.</p>
+          </div>
+          <span class="marks-summary">Response · Same Day</span>
+        </div>
+
+        <div class="contact-grid reveal">
+          <!-- WhatsApp Consultation Composer -->
+          <div class="composer-card">
+            <div>
+              <h3 class="display" style="margin:0; font-size:1.35rem; color:var(--indigo-950);">WhatsApp Consultation Composer</h3>
+              <p style="margin:4px 0 0; font-size:14px; color:var(--ink-600);">Customize your message below and open WhatsApp directly with everything pre-filled.</p>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="wa-name">Your Name</label>
+                <input id="wa-name" type="text" placeholder="e.g., Hamza Ali" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="wa-topic">Inquiry Track</label>
+                <select id="wa-topic">
+                  <option value="AKU-EB Computer Science Tutoring (SSC/HSSC)">AKU-EB CS Tutoring (SSC/HSSC)</option>
+                  <option value="Python OOP, DBMS &amp; Algorithms Mentoring">Python OOP, DBMS &amp; Algorithms</option>
+                  <option value="CSS Group Priorities &amp; Subject Guidance">CSS Group &amp; Subject Guidance</option>
+                  <option value="Web Development / Software Project">Web Development / Project</option>
+                  <option value="Academic Research / Collaboration">Academic Collaboration</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="wa-slot">Preferred Timing</label>
+              <select id="wa-slot">
+                <option value="Weekday Evening (5:00 PM – 9:00 PM PKT)">Weekday Evening (5:00 PM – 9:00 PM PKT)</option>
+                <option value="Weekend Morning (10:00 AM – 1:00 PM PKT)">Weekend Morning (10:00 AM – 1:00 PM PKT)</option>
+                <option value="Flexible — Please share next available slot">Flexible — Share next available slot</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="wa-message">Message / Context</label>
+              <textarea id="wa-message" placeholder="Briefly share your class level, project goal, or CSS subject question..."></textarea>
+            </div>
+
+            <div>
+              <div style="font-size:12px; font-weight:600; color:var(--ink-500); margin-bottom:6px;">Live Message Preview</div>
+              <div class="wa-preview" id="wa-preview"></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:4px;">
+              <a href="#" id="wa-launch-btn" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-cursor="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                Send via WhatsApp
+              </a>
+              <button type="button" class="btn btn-outline" id="wa-copy-btn" data-cursor="button">Copy Message</button>
+            </div>
+          </div>
+
+          <!-- Quick Launch Presets & Social Profiles -->
+          <div class="contact-side">
+            <div class="card">
+              <div class="card-kicker">Quick Launch Prompts</div>
+              <div class="quick-presets" id="wa-presets"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-kicker">Profiles &amp; Channels</div>
+              <p style="margin:0; font-size:13.5px; color:var(--ink-600);">Code repositories, lecture videos, and published academic links.</p>
+              <div class="socials-grid" id="socials-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       7. HUGE LUXURY FOOTER
+       ================================================================= -->
+  <footer class="site-footer dark-surface" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-block">
+          <div class="footer-char-wrap">
+            <!-- Cursor-Reactive Character: The Signal Keeper Owl -->
+            <div class="footer-char-box" aria-hidden="true">
+              <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" data-char="footer">
+                <g class="char-breathe">
+                  <!-- Meridian arc perch -->
+                  <path d="M12 78 Q48 64 84 78" stroke="#A5B4FC" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" />
+                  <!-- Owl silhouette -->
+                  <ellipse cx="44" cy="54" rx="18" ry="20" fill="#EEF2FF" />
+                  <g class="char-track" data-track-x="3" data-track-y="2.5" data-track-rot="4">
+                    <path d="M29 36 L34 26 L40 34 Z" fill="#EEF2FF" />
+                    <path d="M59 36 L54 26 L48 34 Z" fill="#EEF2FF" />
+                    <circle cx="38" cy="44" r="5.5" fill="#1E1B4B" />
+                    <circle cx="50" cy="44" r="5.5" fill="#1E1B4B" />
+                    <g class="char-track" data-track-x="2" data-track-y="1.8">
+                      <circle cx="38" cy="44" r="2.2" fill="#FFFFFF" />
+                      <circle cx="50" cy="44" r="2.2" fill="#FFFFFF" />
+                    </g>
+                    <polygon points="44,48 41,53 47,53" fill="#F59E0B" />
+                  </g>
+                  <!-- Gentle lantern -->
+                  <g class="char-track" data-track-x="4" data-track-y="2" data-track-rot="-8">
+                    <line x1="69" y1="42" x2="69" y2="54" stroke="#E0E7FF" stroke-width="1.6" />
+                    <rect x="63" y="54" width="12" height="14" rx="3" fill="#FDE68A" fill-opacity="0.9" stroke="#FFFFFF" stroke-width="1.2" />
+                    <circle cx="69" cy="61" r="9" fill="#FDE68A" fill-opacity="0.18" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <h2 class="footer-brand-name">Abdul Razak</h2>
+              <div class="meta-line" style="margin-top:4px;">
+                <span>CSS Aspirant</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span>CS Tutor</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span>Developer</span>
+              </div>
+            </div>
+          </div>
+          <p class="footer-brand-bio">
+            Building structured computer science understanding, disciplined public-policy preparation aligned with PAS, and resilient web software from Sukkur, Sindh.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-list">
+            <li><a href="#hero">Overview</a></li>
+            <li><a href="#academics">CSS Priorities &amp; Subjects</a></li>
+            <li><a href="#projects">Developer Projects</a></li>
+            <li><a href="#publications">Published Papers</a></li>
+            <li><a href="#location">Location Map</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Academic Shortcuts</h3>
+          <ul class="footer-list">
+            <li><a href="https://drive.google.com/drive/folders/1yMvNqess8ZZtSDnA4DakD5K0si2AMRgZ?usp=sharing" target="_blank" rel="noopener noreferrer">Resource Drive &amp; Syllabus</a></li>
+            <li><a href="#optional-subjects">Optional Subjects (600)</a></li>
+            <li><a href="#tutoring-tracks">AKU-EB Tutoring Tracks</a></li>
+            <li><button type="button" id="footer-hoot-btn">Launch Hoot Guide</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Connect</h3>
+          <ul class="footer-list" id="footer-connect-list"></ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="copyright-year">2026</span> Abdul Razak. Crafted with clean single-file HTML, CSS &amp; vanilla JavaScript.</span>
+        <button type="button" class="btn btn-outline-light btn-sm" id="footer-top-btn" data-cursor="button">Back to Top ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Hoot Guide Toggle & Floating Panel -->
+  <button type="button" class="hoot-trigger" id="hoot-trigger" aria-expanded="false" aria-controls="hoot-panel" data-cursor="button">
+    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="15" fill="#312E81" stroke="#C7D2FE" stroke-opacity="0.5" />
+      <circle cx="12" cy="15" r="4" fill="#FFFFFF" />
+      <circle cx="20" cy="15" r="4" fill="#FFFFFF" />
+      <circle cx="12" cy="15" r="1.8" fill="#0F172A" />
+      <circle cx="20" cy="15" r="1.8" fill="#0F172A" />
+      <polygon points="16,18 13.5,22 18.5,22" fill="#F59E0B" />
+    </svg>
+    <span>Hoot Guide</span>
+  </button>
+
+  <aside class="hoot-panel" id="hoot-panel" role="dialog" aria-label="Hoot Guide interactive tour" aria-hidden="true">
+    <div class="hoot-head">
+      <h3 class="hoot-title">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="#1E1B4B" />
+          <circle cx="12" cy="15" r="3.6" fill="#FFFFFF" />
+          <circle cx="20" cy="15" r="3.6" fill="#FFFFFF" />
+          <circle cx="12" cy="15" r="1.6" fill="#0F172A" />
+          <circle cx="20" cy="15" r="1.6" fill="#0F172A" />
+          <polygon points="16,18 14,21.5 18,21.5" fill="#F59E0B" />
+        </svg>
+        <span id="hoot-step-title">Welcome to Hoot Guide</span>
+      </h3>
+      <button type="button" class="icon-btn" id="hoot-close-btn" aria-label="Close Hoot Guide" style="width:32px; height:32px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <p class="hoot-step-text" id="hoot-step-text"></p>
+    <div class="hoot-shortcuts">Shortcuts: G toggle · ← / → step · ESC close</div>
+    <div class="hoot-controls">
+      <span class="mono" style="font-size:12px; color:var(--ink-500);" id="hoot-counter">1 / 6</span>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn btn-outline btn-sm" id="hoot-prev-btn">Prev</button>
+        <button type="button" class="btn btn-primary btn-sm" id="hoot-next-btn">Next</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Back to Top Floating Button -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" data-cursor="button">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Non-blocking Toast / Alert Queue -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Accessible Focus-Trapped Animated Modal Dialog -->
+  <div class="modal-backdrop" id="detail-modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal-header">
+        <div>
+          <div class="card-kicker" id="modal-kicker">Details</div>
+          <h3 class="modal-title" id="modal-title">Item Title</h3>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION DATA & VANILLA ES6+ INTERACTION ENGINE
+       Edit ONLY the PORTFOLIO_DATA object below to customize everything.
+       ===================================================================== -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* =====================================================================
+       CENTRAL CONFIGURATION: PORTFOLIO_DATA
+       Update phone numbers, links, coordinates, subjects, projects,
+       published papers, and social profiles directly in this single object.
+       ===================================================================== */
+    const PORTFOLIO_DATA = {
+      profile: {
+        name: 'Abdul Razak',
+        kicker: 'CSS Aspirant · Computer Science Educator · Software Developer',
+        headline: 'Engineering clarity for code, classrooms, and civil service.',
+        lead: 'Portfolio and academic hub of Abdul Razak — preparing for the Central Superior Services examination with a Pakistan Administrative Service focus, mentoring AKU-EB SSC/HSSC Computer Science learners (IBA Public School Sukkur context), and building dependable web platforms.',
+        whatsappNumber: '923000000000', // Replace with international format, digits only (e.g., 923XXXXXXXXX)
+        driveUrl: 'https://drive.google.com/drive/folders/1yMvNqess8ZZtSDnA4DakD5K0si2AMRgZ?usp=sharing',
+        year: 2026
+      },
+
+      heroStrip: [
+        { value: '600 + 600', label: 'CSS compulsory & optional written marks mapped' },
+        { value: 'PAS · #1', label: 'Primary cadre priority with 4-member study circle' },
+        { value: 'AKU-EB', label: 'SSC & HSSC CS tutoring, IBA Public School Sukkur context' },
+        { value: 'Published', label: 'Completed peer-reviewed works only — zero drafts' }
+      ],
+
+      cssPriorities: [
+        {
+          rank: 'Priority 01',
+          code: 'PAS',
+          title: 'Pakistan Administrative Service',
+          primary: true,
+          summary: 'Primary target cadre aligned with our 4-member CSS study circle. Focused on evidence-led district governance, public service delivery, digital record modernization, and institutional accountability.',
+          alignment: '4-Member Study Circle · Primary Consensus',
+          focusAreas: [
+            'District administration, land & revenue governance reform',
+            'Civic-tech workflows for transparent public service delivery',
+            'Coordination across education, health, and provincial finance',
+            'Mock interview defense grounded in Pakistan & Current Affairs'
+          ]
+        },
+        {
+          rank: 'Priority 02',
+          code: 'PSP',
+          title: 'Police Service of Pakistan',
+          primary: false,
+          summary: 'Secondary preference emphasizing rule-of-law administration, forensic data workflows, and citizen-responsive community policing.',
+          alignment: 'Secondary Cadre Preference',
+          focusAreas: [
+            'Criminal justice modernization aligned with Criminology optional',
+            'Data-driven crime prevention & digital case tracking',
+            'Institutional ethics and public trust initiatives'
+          ]
+        },
+        {
+          rank: 'Priority 03',
+          code: 'FSP',
+          title: 'Foreign Service of Pakistan',
+          primary: false,
+          summary: 'Strategic reserve option drawing on geopolitical analysis, bilateral trade literacy, and clear diplomatic writing.',
+          alignment: 'Reserve Cadre Slot',
+          focusAreas: [
+            'Regional connectivity, climate diplomacy & South Asian history',
+            'Crisp analytical drafting honed through Essay & Précis drills',
+            'US–Pakistan & global technology governance dynamics'
+          ]
+        },
+        {
+          rank: 'Priority 04',
+          code: 'IRS',
+          title: 'Inland Revenue Service',
+          primary: false,
+          summary: 'Reserve fiscal cadre slot leveraging quantitative discipline, digital tax compliance systems, and economic policy study.',
+          alignment: 'Configurable Reserve Slot',
+          focusAreas: [
+            'Fiscal documentation and equitable tax base expansion',
+            'Public administration & financial accountability frameworks',
+            'Automated audit analytics and digital ledger literacy'
+          ]
+        },
+        {
+          rank: 'Priority 05',
+          code: 'OMG',
+          title: 'Office Management Group',
+          primary: false,
+          summary: 'Configurable reserve preference supporting federal secretariat drafting, inter-ministerial coordination, and policy execution.',
+          alignment: 'Configurable Reserve Slot',
+          focusAreas: [
+            'Structured official noting, drafting & secretariat procedure',
+            'Inter-departmental policy tracking and e-office systems',
+            'Institutional compliance and legislative briefing support'
+          ]
+        }
+      ],
+
+      cssCompulsory: [
+        {
+          id: 'eng-essay',
+          code: 'Paper I',
+          title: 'English Essay',
+          marks: 100,
+          focus: 'Long-form argument, structural coherence, and evidence synthesis.',
+          details: 'Weekly timed outlines and full 2,500–3,000 word essays reviewed within the 4-member study circle, emphasizing clear thesis statements, balanced counter-arguments, and crisp topic sentences.',
+          topics: ['Thesis framing & outline architecture', 'Governance, economy & global order themes', 'Education, AI & digital society essays', 'Cohesive paragraph transitions & editing checklists']
+        },
+        {
+          id: 'eng-precis',
+          code: 'Paper II',
+          title: 'English Précis & Composition',
+          marks: 100,
+          focus: 'Compression discipline, syntax precision, and comprehension rigor.',
+          details: 'Daily short-passage précis drills alongside grammar diagnostics, idiomatic usage, active/passive & narration control, and reading comprehension scoring rubrics.',
+          topics: ['One-third précis compression mechanics', 'Analytical reading comprehension', 'Sentence correction & punctuation discipline', 'Vocabulary in formal institutional context']
+        },
+        {
+          id: 'gsa',
+          code: 'Paper III',
+          title: 'General Science & Ability',
+          marks: 100,
+          focus: 'Physical, biological, and environmental sciences paired with quantitative reasoning.',
+          details: 'High-scoring diagram-led notes in astronomy, earth sciences, IT fundamentals, and food science combined with timed problem sets covering ratios, geometry, and logical sequences.',
+          topics: ['Astronomy, earth systems & natural disasters', 'IT fundamentals, networking & modern computing', 'Environmental science & renewable energy', 'Quantitative ability, statistics & logical reasoning']
+        },
+        {
+          id: 'ca',
+          code: 'Paper IV',
+          title: 'Current Affairs',
+          marks: 100,
+          focus: 'Domestic policy, regional geopolitics, and verified primary data.',
+          details: 'Issue-wise briefs built with timeline diagrams, institutional citations, and comparative regional indicators rather than newspaper summaries.',
+          topics: ['Pakistan foreign policy & regional corridors', 'Climate finance, water & energy security', 'Global trade shifts & emerging technologies', 'Macroeconomic stability & governance reforms']
+        },
+        {
+          id: 'pa',
+          code: 'Paper V',
+          title: 'Pakistan Affairs',
+          marks: 100,
+          focus: 'Constitutional evolution, socio-economic history, and state institutions.',
+          details: 'Chronological matrices linking historical movements, constitutional milestones, federal-provincial governance, and contemporary reform debates.',
+          topics: ['Ideological & historical foundations', 'Constitutional development (1956–1973 & amendments)', 'Civil-military, parliamentary & judicial dynamics', 'Education, federalism & human development']
+        },
+        {
+          id: 'isl',
+          code: 'Paper VI',
+          title: 'Islamic Studies (or Comparative Study of Major Religions)',
+          marks: 100,
+          focus: 'Primary textual grounding, ethical governance, and contemporary application.',
+          details: 'Structured answers referencing primary Qur’anic verses and Prophetic principles mapped onto modern public ethics, social welfare, and comparative religious literacy.',
+          topics: ['Core beliefs, worship & institutional ethics', 'Islamic governance, justice & accountability', 'Human rights, gender dignity & social welfare', 'Comparative study option outline support']
+        }
+      ],
+
+      cssOptional: [
+        {
+          id: 'cs-opt',
+          group: 'Group 1',
+          title: 'Computer Science',
+          marks: 200,
+          focus: 'Algorithms, OOP, DBMS, operating systems, computer networks & software engineering.',
+          details: 'Anchored by teaching experience and CS academic depth. Paper I targets foundations, OOP, algorithms, and architecture; Paper II covers databases, networks, OS, and web/software engineering.',
+          topics: ['Paper I: Programming, OOP, Data Structures & Algorithms', 'Paper I: Digital Logic, Computer Organization & Compiler basics', 'Paper II: DBMS, Normalization, SQL & Transactions', 'Paper II: Operating Systems, Computer Networks & SE']
+        },
+        {
+          id: 'pub-admin',
+          group: 'Group 3',
+          title: 'Public Administration',
+          marks: 100,
+          focus: 'Bureaucratic theory, public finance, administrative law, and governance reforms.',
+          details: 'Directly complements Pakistan Administrative Service preparation through classical/modern administrative thinkers, budgeting systems, and Pakistan’s civil service reform history.',
+          topics: ['Classical & modern administrative theories', 'Public policy cycle & decision-making', 'Public financial administration & auditing', 'Local government & civil service reforms in Pakistan']
+        },
+        {
+          id: 'us-history',
+          group: 'Group 4',
+          title: 'History of the USA',
+          marks: 100,
+          focus: 'Constitutional origins, federalism, industrial rise, Cold War & foreign policy.',
+          details: 'Timeline-driven thematic mastery emphasizing constitutional amendments, presidential doctrines, civil rights milestones, and Pakistan–US diplomatic periods.',
+          topics: ['Colonial era, Revolution & Federalist debates', 'Civil War, Reconstruction & Progressive Era', 'New Deal, WWII & Cold War diplomacy', 'Post-Cold War foreign policy & contemporary politics']
+        },
+        {
+          id: 'gender-studies',
+          group: 'Group 5',
+          title: 'Gender Studies',
+          marks: 100,
+          focus: 'Sociological frameworks, policy metrics, development theory & Pakistani context.',
+          details: 'Structured conceptual frameworks backed by gender-disaggregated data, constitutional safeguards, and comparative development case studies.',
+          topics: ['Core concepts, social construction & feminist theories', 'Gender and development (WID, WAD, GAD)', 'Legal & constitutional safeguards in Pakistan', 'Gender, governance, health & media representation']
+        },
+        {
+          id: 'criminology',
+          group: 'Group 6',
+          title: 'Criminology',
+          marks: 100,
+          focus: 'Crime causation theories, juvenile justice, policing & cybercrime frameworks.',
+          details: 'Pairs naturally with PSP and CS optional by connecting sociological crime theories, investigation procedure, and digital forensics/cybercrime governance.',
+          topics: ['Theoretical perspectives on crime & deviance', 'Juvenile delinquency & correctional systems', 'Criminal investigation & forensic fundamentals', 'Policing reforms, white-collar & cybercrime']
+        }
+      ],
+
+      tutoringTracks: [
+        {
+          id: 'akueb-ssc-hssc',
+          category: 'AKU-EB',
+          title: 'AKU-EB Computer Science (SSC & HSSC)',
+          meta: 'SSC I/II & HSSC I/II · IBA Public School Sukkur context',
+          summary: 'SLO-mapped lessons, past-paper marking scheme alignment, practical lab preparation, and conceptual walkthroughs tailored for Aga Khan University Examination Board learners.',
+          outcomes: ['Complete SLO-by-SLO syllabus coverage & checklists', 'Structured practical lab files & viva readiness', 'Timed board-pattern mock evaluations with feedback']
+        },
+        {
+          id: 'python-oop',
+          category: 'Core CS',
+          title: 'Python Programming & Object-Oriented Design',
+          meta: 'Foundations to OOP · Hands-on coding labs',
+          summary: 'Build fluency from variables, loops, and functions into clean classes, inheritance, polymorphism, encapsulation, file I/O, and modular debugging.',
+          outcomes: ['Live code-along exercises & problem sets', 'Clean UML-to-Python class design habits', 'Mini capstone CLI or utility build']
+        },
+        {
+          id: 'dbms-sql',
+          category: 'Core CS',
+          title: 'Database Management Systems & SQL',
+          meta: 'ER Modeling · Normalization · Transactions',
+          summary: 'Clear visual instruction covering relational algebra, ER diagrams, 1NF–BCNF normalization, complex SQL joins/subqueries, indexing, and ACID transaction principles.',
+          outcomes: ['End-to-end schema design from real case studies', 'Practical SQL query labs with edge-case checks', 'Exam-ready normalization proofs']
+        },
+        {
+          id: 'dsa-algo',
+          category: 'Core CS',
+          title: 'Data Structures & Algorithms',
+          meta: 'Complexity · Trees · Graphs · Dynamic Programming',
+          summary: 'Intuition-first mastery of arrays, linked lists, stacks, queues, hashing, trees, graphs, sorting, searching, and asymptotic Big-O analysis.',
+          outcomes: ['Dry-run tracing templates for written exams', 'Complexity comparison sheets across structures', 'Step-by-step problem decomposition']
+        },
+        {
+          id: 'css-cs-mentorship',
+          category: 'CSS Mentorship',
+          title: 'CSS Computer Science (200 Marks)',
+          meta: 'Paper I & Paper II · Answer-writing drills',
+          summary: 'Targeted mentorship turning dense CS optional syllabi into high-scoring diagram-assisted answers structured to FPSC examiner expectations.',
+          outcomes: ['Annotated diagrams for OS, Networks & DBMS', 'Past-paper trend breakdown & priority matrix', 'Mock paper evaluation with scoring rubrics']
+        },
+        {
+          id: 'css-essay-strategy',
+          category: 'CSS Mentorship',
+          title: 'CSS Essay Outline & Study-Circle Clinics',
+          meta: 'Structure · Arguments · Peer Review',
+          summary: 'Collaborative outline critiques, thesis refinement, and balanced cross-subject integration inspired by our disciplined 4-member study circle model.',
+          outcomes: ['Clear thesis + argument tree templates', 'Evidence integration from verified reports', 'Structured peer-review feedback loops']
+        }
+      ],
+
+      projects: [
+        {
+          id: 'aromahub',
+          category: 'Web Platforms',
+          title: 'AromaHub',
+          stack: 'HTML5 · CSS3 · JavaScript · Responsive UI',
+          year: '2025',
+          summary: 'A curated luxury fragrance storefront prototype showcasing editorial merchandising, filterable scent families, clean typography, and smooth cart drawer interactions.',
+          outcome: 'Zero-overflow responsive catalog optimized for mobile browsing and fast visual discovery.',
+          architecture: [
+            'Component-structured vanilla/modern frontend with data-driven catalog rendering',
+            'Client-side filter pipeline by scent family, concentration, and occasion',
+            'Accessible slide-over cart drawer with persisted local state and instant subtotal updates'
+          ],
+          liveUrl: '#',
+          repoUrl: 'https://github.com/',
+          previewType: 'aromahub'
+        },
+        {
+          id: 'teachtexus-cs',
+          category: 'EdTech & CS',
+          title: 'TeachTexus-CS',
+          stack: 'Web Platform · AKU-EB SLO Mapping · Interactive Guides',
+          year: '2026',
+          summary: 'Structured teaching hub organizing Computer Science lesson briefs, Python OOP walkthroughs, DBMS query sheets, and revision checklists for SSC/HSSC cohorts.',
+          outcome: 'Streamlined lesson pacing and clearer pre-exam topic tracking across student cohorts.',
+          architecture: [
+            'Topic-indexed syllabus map pairing theory notes directly with worked examples',
+            'Downloadable revision cards linked cleanly to the centralized Resource Drive folder',
+            'Print-friendly lesson handouts designed for crisp classroom photocopying'
+          ],
+          liveUrl: 'https://drive.google.com/drive/folders/1yMvNqess8ZZtSDnA4DakD5K0si2AMRgZ?usp=sharing',
+          repoUrl: 'https://github.com/',
+          previewType: 'teachtexus'
+        },
+        {
+          id: 'practical-lab-portal',
+          category: 'Academic Portals',
+          title: 'CS Practical Lab Portal',
+          stack: 'HTML5 · CSS3 · ES6+ · Print Layouts',
+          year: '2025',
+          summary: 'Self-contained student lab manual portal indexing practical experiments, expected outputs, flowcharts, and viva preparation prompts for school computer labs.',
+          outcome: 'Cut repetitive handout formatting and unified practical submission checklists.',
+          architecture: [
+            'Experiment-by-experiment navigation with objective, algorithm, code, and sample I/O blocks',
+            'Lightweight zero-dependency architecture built to run smoothly even offline on lab PCs',
+            'Dedicated print stylesheet generating clean binder-ready lab sheets'
+          ],
+          liveUrl: '#',
+          repoUrl: 'https://github.com/',
+          previewType: 'labportal'
+        },
+        {
+          id: 'css-prep-ledger',
+          category: 'Academic Portals',
+          title: 'CSS Prep Ledger & Subject Tracker',
+          stack: 'Single-File Web App · LocalStorage · Motion UI',
+          year: '2026',
+          summary: 'Study-circle planning interface helping aspirants track compulsory (600) and optional (600) syllabus milestones, weekly mock essays, and source references.',
+          outcome: 'Shared weekly cadence keeping the 4-member study circle aligned toward PAS.',
+          architecture: [
+            'Data-driven subject configuration schema making group swaps effortless',
+            'Weekly milestone checklist with safe client-side persistence and JSON backup',
+            'Clean printable revision summary for offline mock-review sessions'
+          ],
+          liveUrl: '#',
+          repoUrl: 'https://github.com/',
+          previewType: 'ledger'
+        }
+      ],
+
+      /* STRICT RULE: UI filters strictly to status === 'published' && completed === true.
+         No drafts, preprints, or "under review" items will ever render.
+         Replace placeholder metadata/DOIs below with your verified final publication records. */
+      publications: [
+        {
+          id: 'pub-2025-slo',
+          status: 'published',
+          completed: true,
+          year: 2025,
+          title: 'Mapping Secondary Computer Science Practical Assessments to Outcome-Based Rubrics: A Classroom Case Framework',
+          authors: 'Abdul Razak (Edit co-authors in PORTFOLIO_DATA)',
+          venue: 'Journal / Conference Venue — Update in PORTFOLIO_DATA',
+          doi: '10.0000/placeholder.2025.001',
+          url: '#',
+          abstract: 'This completed paper examines how structured laboratory rubrics aligned to student learning outcomes improve transparency, debugging fluency, and viva readiness among secondary-level computer science cohorts. Add your verified published abstract inside PORTFOLIO_DATA.publications.',
+          bibtex: `@article{razak2025slo,\n  author  = {Razak, Abdul},\n  title   = {Mapping Secondary Computer Science Practical Assessments to Outcome-Based Rubrics},\n  journal = {Update Published Venue},\n  year    = {2025},\n  doi     = {10.0000/placeholder.2025.001}\n}`
+        },
+        {
+          id: 'pub-2024-civic-web',
+          status: 'published',
+          completed: true,
+          year: 2024,
+          title: 'Lightweight Single-File Web Architectures for Low-Bandwidth Academic & Institutional Portals',
+          authors: 'Abdul Razak (Edit co-authors in PORTFOLIO_DATA)',
+          venue: 'Journal / Conference Venue — Update in PORTFOLIO_DATA',
+          doi: '10.0000/placeholder.2024.002',
+          url: '#',
+          abstract: 'Evaluates zero-framework HTML5, CSS3, and vanilla ES6+ delivery patterns for resilient campus documentation portals, reporting reduced payload overhead, offline reliability, and long-term maintainability across constrained school networks.',
+          bibtex: `@inproceedings{razak2024lightweight,\n  author    = {Razak, Abdul},\n  title     = {Lightweight Single-File Web Architectures for Low-Bandwidth Academic Portals},\n  booktitle = {Update Published Venue},\n  year      = {2024},\n  doi       = {10.0000/placeholder.2024.002}\n}`
+        }
+      ],
+
+      locations: {
+        current: {
+          label: 'Current Address',
+          heading: 'Sukkur, Sindh',
+          addressLine: 'Academic Base, Military Road / Airport Road Corridor, Sukkur, Sindh, Pakistan',
+          landmark: 'IBA Public School Sukkur teaching context (update exact street address in PORTFOLIO_DATA)',
+          lat: 27.7052,
+          lng: 68.8574,
+          bbox: '68.8224,27.6852,68.8924,27.7252',
+          mapsUrl: 'https://www.openstreetmap.org/?mlat=27.7052&mlon=68.8574#map=14/27.7052/68.8574'
+        },
+        home: {
+          label: 'Home Address',
+          heading: 'Home Residence — Sindh',
+          addressLine: 'Permanent Family Residence, City / Tehsil, Sindh, Pakistan (update in PORTFOLIO_DATA)',
+          landmark: 'Permanent home address — configure exact coordinates in PORTFOLIO_DATA.locations.home',
+          lat: 27.7131,
+          lng: 68.8485,
+          bbox: '68.8135,27.6931,68.8835,27.7331',
+          mapsUrl: 'https://www.openstreetmap.org/?mlat=27.7131&mlon=68.8485#map=14/27.7131/68.8485'
+        }
+      },
+
+      whatsappPresets: [
+        {
+          title: 'AKU-EB CS Tutoring Slot',
+          subtitle: 'SSC / HSSC board & practical guidance',
+          topic: 'AKU-EB Computer Science Tutoring (SSC/HSSC)',
+          message: 'Hello Abdul Razak, I would like to inquire about AKU-EB Computer Science tutoring and practical lab preparation.'
+        },
+        {
+          title: 'CSS Group & Subject Brief',
+          subtitle: 'PAS study circle & CS optional advice',
+          topic: 'CSS Group Priorities & Subject Guidance',
+          message: 'Hello Abdul Razak, I would appreciate guidance on CSS optional subjects (especially Computer Science) and study planning.'
+        },
+        {
+          title: 'Web Development Inquiry',
+          subtitle: 'Portfolio, portal or EdTech build',
+          topic: 'Web Development / Software Project',
+          message: 'Hello Abdul Razak, I am reaching out regarding a clean, fast web platform or academic portal project.'
+        }
+      ],
+
+      socials: [
+        {
+          name: 'YouTube',
+          handle: 'CS Tutorials & Walkthroughs',
+          url: 'https://www.youtube.com/',
+          icon: 'youtube'
+        },
+        {
+          name: 'GitHub',
+          handle: 'Open-Source & Lab Projects',
+          url: 'https://github.com/',
+          icon: 'github'
+        },
+        {
+          name: 'LinkedIn',
+          handle: 'Academic & Dev Profile',
+          url: 'https://www.linkedin.com/',
+          icon: 'linkedin'
+        },
+        {
+          name: 'Google Scholar',
+          handle: 'Completed Publications',
+          url: 'https://scholar.google.com/',
+          icon: 'scholar'
+        }
+      ],
+
+      hootSteps: [
+        {
+          selector: '#hero',
+          title: 'Welcome, Explorer',
+          text: 'You are viewing the dual-role portfolio of Abdul Razak — CSS aspirant, CS educator, and software developer. Move your cursor to watch the inline characters track along!'
+        },
+        {
+          selector: '#academics',
+          title: 'CSS Priorities & Subjects',
+          text: 'Inspect Pakistan Administrative Service (PAS) as Priority 01, explore all 6 compulsory papers (600 marks), and filter optional subjects (600 marks) plus tutoring tracks.'
+        },
+        {
+          selector: '#drive-hub',
+          title: 'Central Drive & Syllabus',
+          text: 'Notes, past papers, lab manuals, and the official syllabus live inside one Google Drive folder — open it directly or copy the link in a single click.'
+        },
+        {
+          selector: '#projects',
+          title: 'Developer Projects',
+          text: 'Filter web platforms, EdTech hubs, and academic lab portals. Click “View Architecture” on any card to inspect design choices inside an accessible modal.'
+        },
+        {
+          selector: '#publications',
+          title: 'Published Papers Only',
+          text: 'Strict archival filter: only completed, published papers appear here. Toggle abstracts open inline or copy BibTeX citations cleanly.'
+        },
+        {
+          selector: '#contact',
+          title: 'WhatsApp-First Contact',
+          text: 'No email forms here — compose a structured inquiry with live preview and launch straight into WhatsApp, or toggle between Current and Home maps right above.'
+        }
+      ]
+    };
+
+    /* =====================================================================
+       SAFE HELPERS (NO UNCAUGHT ERRORS, XSS-SAFE ESCAPING, CLIPBOARD FALLBACK)
+       ===================================================================== */
+    const qs = (sel, root = document) => {
+      try { return root.querySelector(sel); } catch (_) { return null; }
+    };
+    const qsa = (sel, root = document) => {
+      try { return Array.from(root.querySelectorAll(sel)); } catch (_) { return []; }
+    };
+
+    function escapeHTML(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeStorageGet(key) {
+      try { return window.localStorage.getItem(key); } catch (_) { return null; }
+    }
+    function safeStorageSet(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (_) { /* ignore private mode */ }
+    }
+
+    function buildWhatsAppUrl(text) {
+      const digits = String(PORTFOLIO_DATA.profile.whatsappNumber || '').replace(/\D/g, '');
+      const encoded = encodeURIComponent(text || 'Hello Abdul Razak, I found your portfolio and would like to connect.');
+      return `https://wa.me/${digits}?text=${encoded}`;
+    }
+
+    async function copyToClipboard(text, successTitle, successMsg) {
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch (_) {
+        copied = false;
+      }
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) {
+          copied = false;
+        }
+      }
+      if (copied) {
+        showToast(successTitle || 'Copied to clipboard', successMsg || 'Ready to paste anywhere.', 'success');
+      } else {
+        showToast('Copy unavailable', 'Please select and copy the text manually.', 'warn');
+      }
+    }
+
+    function getSocialIcon(name) {
+      switch (name) {
+        case 'youtube':
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"></polygon></svg>';
+        case 'github':
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>';
+        case 'linkedin':
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>';
+        default:
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>';
+      }
+    }
+
+    function getProjectPreviewSVG(type) {
+      if (type === 'aromahub') {
+        return `<svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="28" y="24" width="344" height="177" rx="14" fill="#FFFFFF" fill-opacity="0.09" stroke="#E0E7FF" stroke-opacity="0.28"/>
+          <rect x="52" y="48" width="110" height="12" rx="4" fill="#FFFFFF" fill-opacity="0.88"/>
+          <rect x="52" y="70" width="150" height="7" rx="3" fill="#C7D2FE" fill-opacity="0.55"/>
+          <rect x="52" y="84" width="128" height="7" rx="3" fill="#C7D2FE" fill-opacity="0.4"/>
+          <rect x="52" y="108" width="76" height="24" rx="6" fill="#E0E7FF"/>
+          <rect x="242" y="54" width="88" height="118" rx="16" fill="#312E81" stroke="#E0E7FF" stroke-opacity="0.45"/>
+          <rect x="272" y="38" width="28" height="18" rx="4" fill="#FDE68A" fill-opacity="0.85"/>
+          <rect x="256" y="88" width="60" height="44" rx="6" fill="#FFFFFF" fill-opacity="0.92"/>
+          <line x1="266" y1="106" x2="306" y2="106" stroke="#1E1B4B" stroke-width="2.5"/>
+          <line x1="274" y1="116" x2="298" y2="116" stroke="#6366F1" stroke-width="2"/>
+          <rect x="52" y="156" width="52" height="24" rx="5" fill="#FFFFFF" fill-opacity="0.16"/>
+          <rect x="114" y="156" width="52" height="24" rx="5" fill="#FFFFFF" fill-opacity="0.16"/>
+          <rect x="176" y="156" width="44" height="24" rx="5" fill="#FFFFFF" fill-opacity="0.16"/>
+        </svg>`;
+      }
+      if (type === 'teachtexus') {
+        return `<svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="28" y="24" width="344" height="177" rx="14" fill="#FFFFFF" fill-opacity="0.09" stroke="#E0E7FF" stroke-opacity="0.28"/>
+          <rect x="46" y="44" width="86" height="137" rx="8" fill="#1E1B4B" fill-opacity="0.65" stroke="#C7D2FE" stroke-opacity="0.25"/>
+          <rect x="58" y="60" width="62" height="8" rx="3" fill="#E0E7FF"/>
+          <rect x="58" y="80" width="48" height="6" rx="2" fill="#818CF8"/>
+          <rect x="58" y="96" width="56" height="6" rx="2" fill="#C7D2FE" fill-opacity="0.45"/>
+          <rect x="58" y="112" width="42" height="6" rx="2" fill="#C7D2FE" fill-opacity="0.45"/>
+          <rect x="58" y="128" width="52" height="6" rx="2" fill="#C7D2FE" fill-opacity="0.45"/>
+          <rect x="150" y="44" width="204" height="62" rx="8" fill="#FFFFFF" fill-opacity="0.12" stroke="#C7D2FE" stroke-opacity="0.3"/>
+          <path d="M174 66 L166 75 L174 84" stroke="#E0E7FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M196 66 L204 75 L196 84" stroke="#E0E7FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="188" y1="63" x2="182" y2="87" stroke="#A5B4FC" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="222" y="64" width="106" height="8" rx="3" fill="#FFFFFF" fill-opacity="0.88"/>
+          <rect x="222" y="80" width="84" height="6" rx="2" fill="#C7D2FE" fill-opacity="0.5"/>
+          <rect x="150" y="120" width="96" height="61" rx="8" fill="#FFFFFF" fill-opacity="0.14"/>
+          <rect x="258" y="120" width="96" height="61" rx="8" fill="#FFFFFF" fill-opacity="0.14"/>
+          <rect x="166" y="138" width="60" height="7" rx="3" fill="#E0E7FF"/>
+          <rect x="166" y="153" width="46" height="5" rx="2" fill="#A5B4FC"/>
+          <rect x="274" y="138" width="58" height="7" rx="3" fill="#E0E7FF"/>
+          <rect x="274" y="153" width="42" height="5" rx="2" fill="#A5B4FC"/>
+        </svg>`;
+      }
+      if (type === 'labportal') {
+        return `<svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="28" y="24" width="344" height="177" rx="14" fill="#FFFFFF" fill-opacity="0.09" stroke="#E0E7FF" stroke-opacity="0.28"/>
+          <circle cx="52" cy="44" r="4" fill="#F87171"/>
+          <circle cx="66" cy="44" r="4" fill="#FBBF24"/>
+          <circle cx="80" cy="44" r="4" fill="#34D399"/>
+          <line x1="28" y1="58" x2="372" y2="58" stroke="#E0E7FF" stroke-opacity="0.2"/>
+          <rect x="52" y="76" width="128" height="104" rx="8" fill="#0F172A" fill-opacity="0.6" stroke="#818CF8" stroke-opacity="0.4"/>
+          <rect x="66" y="92" width="62" height="6" rx="2" fill="#A5B4FC"/>
+          <rect x="76" y="106" width="84" height="5" rx="2" fill="#E0E7FF" fill-opacity="0.7"/>
+          <rect x="76" y="119" width="70" height="5" rx="2" fill="#C7D2FE" fill-opacity="0.5"/>
+          <rect x="66" y="134" width="52" height="5" rx="2" fill="#FDE68A" fill-opacity="0.85"/>
+          <rect x="66" y="149" width="90" height="5" rx="2" fill="#E0E7FF" fill-opacity="0.55"/>
+          <rect x="200" y="76" width="148" height="46" rx="8" fill="#FFFFFF" fill-opacity="0.16"/>
+          <circle cx="222" cy="99" r="9" fill="#6366F1"/>
+          <path d="M218 99 L221 102 L227 96" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="242" y="91" width="84" height="6" rx="2" fill="#FFFFFF"/>
+          <rect x="242" y="103" width="62" height="5" rx="2" fill="#C7D2FE"/>
+          <rect x="200" y="134" width="148" height="46" rx="8" fill="#FFFFFF" fill-opacity="0.16"/>
+          <circle cx="222" cy="157" r="9" fill="#4338CA"/>
+          <rect x="242" y="149" width="76" height="6" rx="2" fill="#FFFFFF"/>
+          <rect x="242" y="161" width="92" height="5" rx="2" fill="#C7D2FE"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="28" y="24" width="344" height="177" rx="14" fill="#FFFFFF" fill-opacity="0.09" stroke="#E0E7FF" stroke-opacity="0.28"/>
+        <rect x="52" y="48" width="130" height="12" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+        <rect x="292" y="46" width="56" height="16" rx="4" fill="#818CF8" fill-opacity="0.5"/>
+        <rect x="52" y="76" width="296" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.14"/>
+        <rect x="64" y="84" width="180" height="6" rx="2" fill="#E0E7FF"/>
+        <rect x="288" y="83" width="44" height="8" rx="2" fill="#FDE68A" fill-opacity="0.9"/>
+        <rect x="52" y="108" width="296" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.11"/>
+        <rect x="64" y="116" width="150" height="6" rx="2" fill="#C7D2FE"/>
+        <rect x="262" y="115" width="70" height="8" rx="2" fill="#A5B4FC" fill-opacity="0.75"/>
+        <rect x="52" y="140" width="296" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.11"/>
+        <rect x="64" y="148" width="204" height="6" rx="2" fill="#C7D2FE"/>
+        <rect x="296" y="147" width="36" height="8" rx="2" fill="#A5B4FC" fill-opacity="0.6"/>
+        <rect x="52" y="176" width="296" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.15"/>
+        <rect x="52" y="176" width="212" height="6" rx="3" fill="#C7D2FE"/>
+      </svg>`;
+    }
+
+    /* =====================================================================
+       TOAST / NON-BLOCKING ALERT QUEUE
+       ===================================================================== */
+    const toastRegion = qs('#toast-region');
+    function showToast(title, message, tone = 'info') {
+      if (!toastRegion) return;
+      const toast = document.createElement('div');
+      toast.className = `toast toast-tone-${tone}`;
+      toast.setAttribute('role', 'status');
+
+      toast.innerHTML = `
+        <div class="toast-body">
+          <div class="toast-title">${escapeHTML(title)}</div>
+          <div class="toast-msg">${escapeHTML(message)}</div>
+        </div>
+        <button type="button" class="toast-close" aria-label="Dismiss notification">&times;</button>
+        <div class="toast-progress" aria-hidden="true"></div>
+      `;
+
+      const removeToast = () => {
+        if (toast.classList.contains('is-leaving')) return;
+        toast.classList.add('is-leaving');
+        window.setTimeout(() => {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 210);
+      };
+
+      const closeBtn = qs('.toast-close', toast);
+      if (closeBtn) closeBtn.addEventListener('click', removeToast);
+
+      toastRegion.appendChild(toast);
+      // Cap visible queue to 3 alerts
+      while (toastRegion.children.length > 3) {
+        toastRegion.removeChild(toastRegion.firstElementChild);
+      }
+      window.setTimeout(removeToast, 3600);
+    }
+
+    /* =====================================================================
+       ACCESSIBLE FOCUS-TRAPPED MODAL DIALOG
+       ===================================================================== */
+    const modalBackdrop = qs('#detail-modal-backdrop');
+    const modalDialog = qs('#detail-modal');
+    const modalKicker = qs('#modal-kicker');
+    const modalTitle = qs('#modal-title');
+    const modalBody = qs('#modal-body');
+    const modalFooter = qs('#modal-footer');
+    const modalCloseBtn = qs('#modal-close-btn');
+    let lastFocusedBeforeModal = null;
+
+    function getFocusable(container) {
+      if (!container) return [];
+      return qsa('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])', container)
+        .filter((el) => el.offsetParent !== null);
+    }
+
+    function openModal({ kicker, title, bodyHTML, footerButtons = [] }) {
+      if (!modalBackdrop || !modalDialog) return;
+      lastFocusedBeforeModal = document.activeElement;
+      if (modalKicker) modalKicker.textContent = kicker || 'Details';
+      if (modalTitle) modalTitle.textContent = title || '';
+      if (modalBody) modalBody.innerHTML = bodyHTML || '';
+      if (modalFooter) {
+        modalFooter.innerHTML = '';
+        footerButtons.forEach((btnCfg) => {
+          if (btnCfg.href) {
+            const a = document.createElement('a');
+            a.className = `btn ${btnCfg.variant || 'btn-primary'}`;
+            a.href = btnCfg.href;
+            a.textContent = btnCfg.label;
+            if (btnCfg.external) {
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+            }
+            if (btnCfg.onClick) a.addEventListener('click', btnCfg.onClick);
+            modalFooter.appendChild(a);
+          } else {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `btn ${btnCfg.variant || 'btn-outline'}`;
+            b.textContent = btnCfg.label;
+            b.addEventListener('click', () => {
+              if (btnCfg.onClick) btnCfg.onClick();
+              if (btnCfg.close !== false) closeModal();
+            });
+            modalFooter.appendChild(b);
+          }
+        });
+        if (!footerButtons.length) {
+          const closeB = document.createElement('button');
+          closeB.type = 'button';
+          closeB.className = 'btn btn-primary';
+          closeB.textContent = 'Close';
+          closeB.addEventListener('click', closeModal);
+          modalFooter.appendChild(closeB);
+        }
+      }
+
+      modalBackdrop.classList.add('is-open');
+      modalBackdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+
+      window.requestAnimationFrame(() => {
+        const focusables = getFocusable(modalDialog);
+        if (focusables.length) focusables[0].focus();
+        else modalDialog.focus();
+      });
+    }
+
+    function closeModal() {
+      if (!modalBackdrop || !modalBackdrop.classList.contains('is-open')) return;
+      modalBackdrop.classList.remove('is-open');
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+        lastFocusedBeforeModal.focus();
+      }
+      lastFocusedBeforeModal = null;
+    }
+
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+    if (modalBackdrop) {
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+    }
+
+    /* Focus trap inside modal */
+    document.addEventListener('keydown', (e) => {
+      if (!modalBackdrop || !modalBackdrop.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getFocusable(modalDialog);
+        if (!focusables.length) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    /* =====================================================================
+       RENDER FUNCTIONS (100% DATA-DRIVEN FROM PORTFOLIO_DATA)
+       ===================================================================== */
+    function renderHero() {
+      const p = PORTFOLIO_DATA.profile;
+      const kickerEl = qs('#hero-kicker');
+      const titleEl = qs('#hero-title');
+      const leadEl = qs('#hero-lead');
+      const stripEl = qs('#hero-strip');
+      const yearEl = qs('#copyright-year');
+      const openDrive = qs('#drive-open-link');
+
+      if (kickerEl) kickerEl.textContent = p.kicker;
+      if (titleEl) titleEl.textContent = p.headline;
+      if (leadEl) leadEl.textContent = p.lead;
+      if (yearEl) yearEl.textContent = String(p.year);
+      if (openDrive) openDrive.href = p.driveUrl;
+
+      if (stripEl) {
+        stripEl.innerHTML = PORTFOLIO_DATA.heroStrip.map((item) => `
+          <div class="strip-item">
+            <span class="strip-value">${escapeHTML(item.value)}</span>
+            <span class="strip-label">${escapeHTML(item.label)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderCSSPriorities() {
+      const grid = qs('#css-priorities-grid');
+      if (!grid) return;
+
+      grid.innerHTML = PORTFOLIO_DATA.cssPriorities.map((c, idx) => `
+        <article class="card card-interactive ${c.primary ? 'card-primary-cadre' : ''}" data-cursor="card">
+          <div>
+            <div class="card-kicker" style="${c.primary ? 'color:#C7D2FE;' : ''}">${escapeHTML(c.rank)} · ${escapeHTML(c.code)}</div>
+            <h4 class="card-title" style="margin-top:6px;">${escapeHTML(c.title)}</h4>
+            <p class="card-body" style="margin-top:10px;">${escapeHTML(c.summary)}</p>
+          </div>
+          <div class="card-footer-row">
+            <span class="card-meta" style="font-size:12.5px; color:${c.primary ? '#E0E7FF' : 'var(--ink-500)'};">${escapeHTML(c.alignment)}</span>
+            <button type="button" class="btn-text" data-priority-idx="${idx}" aria-label="Inspect ${escapeHTML(c.title)} details">
+              Details
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      qsa('[data-priority-idx]', grid).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = PORTFOLIO_DATA.cssPriorities[Number(btn.dataset.priorityIdx)];
+          if (!item) return;
+          openModal({
+            kicker: `${item.rank} · ${item.code}`,
+            title: item.title,
+            bodyHTML: `
+              <p>${escapeHTML(item.summary)}</p>
+              <div class="meta-line"><span>${escapeHTML(item.alignment)}</span></div>
+              <strong style="color:var(--indigo-950); font-size:13.5px;">Key Focus Areas</strong>
+              <ul>${item.focusAreas.map((f) => `<li>${escapeHTML(f)}</li>`).join('')}</ul>
+            `,
+            footerButtons: [
+              {
+                label: 'Discuss on WhatsApp',
+                variant: 'btn-primary',
+                href: buildWhatsAppUrl(`Hello Abdul Razak, I would like to discuss CSS preparation for ${item.title} (${item.code}).`),
+                external: true
+              },
+              { label: 'Close', variant: 'btn-outline' }
+            ]
+          });
+        });
+      });
+    }
+
+    function renderCompulsory() {
+      const grid = qs('#compulsory-grid');
+      const totalEl = qs('#compulsory-marks-total');
+      if (!grid) return;
+
+      const sum = PORTFOLIO_DATA.cssCompulsory.reduce((acc, s) => acc + s.marks, 0);
+      if (totalEl) totalEl.textContent = `${PORTFOLIO_DATA.cssCompulsory.length} Papers · ${sum} Marks`;
+
+      grid.innerHTML = PORTFOLIO_DATA.cssCompulsory.map((s, idx) => `
+        <article class="card card-interactive" data-cursor="card">
+          <div class="meta-line">
+            <span class="mono" style="color:var(--indigo-700); font-weight:600;">${escapeHTML(s.code)}</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Compulsory</span>
+          </div>
+          <h4 class="card-title">${escapeHTML(s.title)}</h4>
+          <p class="card-body">${escapeHTML(s.focus)}</p>
+          <div class="card-footer-row">
+            <span class="marks-figure">${s.marks} Marks</span>
+            <button type="button" class="btn-text" data-comp-idx="${idx}">
+              Syllabus
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      qsa('[data-comp-idx]', grid).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = PORTFOLIO_DATA.cssCompulsory[Number(btn.dataset.compIdx)];
+          if (!item) return;
+          openModal({
+            kicker: `${item.code} · Compulsory · ${item.marks} Marks`,
+            title: item.title,
+            bodyHTML: `
+              <p>${escapeHTML(item.details)}</p>
+              <strong style="color:var(--indigo-950); font-size:13.5px;">Core Study Domains</strong>
+              <ul>${item.topics.map((t) => `<li>${escapeHTML(t)}</li>`).join('')}</ul>
+              <p style="font-size:13px; color:var(--ink-500); margin-top:6px;">Complete notes and official syllabus PDFs are inside the shared Google Drive folder.</p>
+            `,
+            footerButtons: [
+              { label: 'Open Drive Syllabus', variant: 'btn-primary', href: PORTFOLIO_DATA.profile.driveUrl, external: true },
+              { label: 'Close', variant: 'btn-outline' }
+            ]
+          });
+        });
+      });
+    }
+
+    let activeOptionalGroup = 'All';
+    function renderOptional() {
+      const filterBar = qs('#optional-filters');
+      const grid = qs('#optional-grid');
+      const totalEl = qs('#optional-marks-total');
+      if (!grid || !filterBar) return;
+
+      const groups = ['All', ...PORTFOLIO_DATA.cssOptional.map((o) => o.group)];
+      filterBar.innerHTML = groups.map((g) => `
+        <button type="button" class="seg-btn ${activeOptionalGroup === g ? 'is-active' : ''}" role="tab" aria-selected="${activeOptionalGroup === g}" data-opt-group="${escapeHTML(g)}">
+          ${g === 'All' ? 'All Groups' : escapeHTML(g)}
+        </button>
+      `).join('');
+
+      qsa('[data-opt-group]', filterBar).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeOptionalGroup = btn.dataset.optGroup || 'All';
+          renderOptional();
+        });
+      });
+
+      const list = activeOptionalGroup === 'All'
+        ? PORTFOLIO_DATA.cssOptional
+        : PORTFOLIO_DATA.cssOptional.filter((o) => o.group === activeOptionalGroup);
+
+      const shownMarks = list.reduce((acc, s) => acc + s.marks, 0);
+      const totalMarks = PORTFOLIO_DATA.cssOptional.reduce((acc, s) => acc + s.marks, 0);
+      if (totalEl) totalEl.textContent = `Showing ${shownMarks} / ${totalMarks} Marks`;
+
+      grid.innerHTML = list.map((s) => `
+        <article class="card card-interactive" data-cursor="card">
+          <div class="meta-line">
+            <span class="mono" style="color:var(--indigo-700); font-weight:600;">${escapeHTML(s.group)}</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Optional</span>
+          </div>
+          <h4 class="card-title">${escapeHTML(s.title)}</h4>
+          <p class="card-body">${escapeHTML(s.focus)}</p>
+          <div class="card-footer-row">
+            <span class="marks-figure">${s.marks} Marks</span>
+            <button type="button" class="btn-text" data-opt-id="${escapeHTML(s.id)}">
+              Outline
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      qsa('[data-opt-id]', grid).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = PORTFOLIO_DATA.cssOptional.find((o) => o.id === btn.dataset.optId);
+          if (!item) return;
+          openModal({
+            kicker: `${item.group} · Optional · ${item.marks} Marks`,
+            title: item.title,
+            bodyHTML: `
+              <p>${escapeHTML(item.details)}</p>
+              <strong style="color:var(--indigo-950); font-size:13.5px;">Syllabus Breakdown</strong>
+              <ul>${item.topics.map((t) => `<li>${escapeHTML(t)}</li>`).join('')}</ul>
+            `,
+            footerButtons: [
+              { label: 'Open Drive Syllabus', variant: 'btn-primary', href: PORTFOLIO_DATA.profile.driveUrl, external: true },
+              { label: 'Close', variant: 'btn-outline' }
+            ]
+          });
+        });
+      });
+    }
+
+    let activeTutorCategory = 'All';
+    function renderTutoring() {
+      const filterBar = qs('#tutoring-filters');
+      const grid = qs('#tutoring-grid');
+      if (!filterBar || !grid) return;
+
+      const cats = ['All', 'AKU-EB', 'Core CS', 'CSS Mentorship'];
+      filterBar.innerHTML = cats.map((c) => `
+        <button type="button" class="seg-btn ${activeTutorCategory === c ? 'is-active' : ''}" role="tab" aria-selected="${activeTutorCategory === c}" data-tut-cat="${escapeHTML(c)}">
+          ${c === 'All' ? 'All Tracks' : escapeHTML(c)}
+        </button>
+      `).join('');
+
+      qsa('[data-tut-cat]', filterBar).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTutorCategory = btn.dataset.tutCat || 'All';
+          renderTutoring();
+        });
+      });
+
+      const list = activeTutorCategory === 'All'
+        ? PORTFOLIO_DATA.tutoringTracks
+        : PORTFOLIO_DATA.tutoringTracks.filter((t) => t.category === activeTutorCategory);
+
+      grid.innerHTML = list.map((t) => `
+        <article class="card card-interactive" data-cursor="card">
+          <div class="meta-line">
+            <span style="color:var(--indigo-700); font-weight:600;">${escapeHTML(t.category)}</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>${escapeHTML(t.meta)}</span>
+          </div>
+          <h4 class="card-title">${escapeHTML(t.title)}</h4>
+          <p class="card-body">${escapeHTML(t.summary)}</p>
+          <div class="card-footer-row">
+            <button type="button" class="btn-text" data-tut-id="${escapeHTML(t.id)}">
+              View Outcomes
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <a href="${escapeHTML(buildWhatsAppUrl(`Hello Abdul Razak, I am interested in the ${t.title} tutoring track.`))}" target="_blank" rel="noopener noreferrer" class="btn-text" style="color:var(--indigo-950);">Inquire</a>
+          </div>
+        </article>
+      `).join('');
+
+      qsa('[data-tut-id]', grid).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = PORTFOLIO_DATA.tutoringTracks.find((t) => t.id === btn.dataset.tutId);
+          if (!item) return;
+          openModal({
+            kicker: `${item.category} · ${item.meta}`,
+            title: item.title,
+            bodyHTML: `
+              <p>${escapeHTML(item.summary)}</p>
+              <strong style="color:var(--indigo-950); font-size:13.5px;">What Learners Receive</strong>
+              <ul>${item.outcomes.map((o) => `<li>${escapeHTML(o)}</li>`).join('')}</ul>
+            `,
+            footerButtons: [
+              {
+                label: 'Book via WhatsApp',
+                variant: 'btn-primary',
+                href: buildWhatsAppUrl(`Hello Abdul Razak, I would like to book a session for ${item.title}.`),
+                external: true
+              },
+              { label: 'Close', variant: 'btn-outline' }
+            ]
+          });
+        });
+      });
+    }
+
+    let activeProjectCat = 'All';
+    function renderProjects() {
+      const filterBar = qs('#project-filters');
+      const grid = qs('#projects-grid');
+      const countEl = qs('#project-count');
+      if (!filterBar || !grid) return;
+
+      const cats = ['All', 'Web Platforms', 'EdTech & CS', 'Academic Portals'];
+      filterBar.innerHTML = cats.map((c) => `
+        <button type="button" class="seg-btn ${activeProjectCat === c ? 'is-active' : ''}" role="tab" aria-selected="${activeProjectCat === c}" data-proj-cat="${escapeHTML(c)}">
+          ${c === 'All' ? 'All Projects' : escapeHTML(c)}
+        </button>
+      `).join('');
+
+      qsa('[data-proj-cat]', filterBar).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeProjectCat = btn.dataset.projCat || 'All';
+          renderProjects();
+        });
+      });
+
+      const list = activeProjectCat === 'All'
+        ? PORTFOLIO_DATA.projects
+        : PORTFOLIO_DATA.projects.filter((p) => p.category === activeProjectCat);
+
+      if (countEl) countEl.textContent = `${list.length} ${list.length === 1 ? 'Project' : 'Projects'}`;
+
+      grid.innerHTML = list.map((p) => `
+        <article class="card card-interactive project-card" data-cursor="card">
+          <div class="project-preview">${getProjectPreviewSVG(p.previewType)}</div>
+          <div class="project-content">
+            <div class="meta-line">
+              <span style="color:var(--indigo-700); font-weight:600;">${escapeHTML(p.category)}</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span class="mono">${escapeHTML(p.year)}</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>${escapeHTML(p.stack)}</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.35rem;">${escapeHTML(p.title)}</h3>
+            <p class="card-body">${escapeHTML(p.summary)}</p>
+            <div class="project-outcome">${escapeHTML(p.outcome)}</div>
+            <div class="project-links">
+              <button type="button" class="btn-text" data-proj-id="${escapeHTML(p.id)}">
+                View Architecture
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+              <a href="${escapeHTML(p.liveUrl)}" class="btn-text" data-proj-link="${escapeHTML(p.title)} Live Preview" style="color:var(--ink-700);" ${p.liveUrl !== '#' ? 'target="_blank" rel="noopener noreferrer"' : ''}>Live Link</a>
+              <a href="${escapeHTML(p.repoUrl)}" class="btn-text" style="color:var(--ink-700);" target="_blank" rel="noopener noreferrer">Repository</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      qsa('[data-proj-link]', grid).forEach((a) => {
+        if (a.getAttribute('href') === '#') {
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast('Configurable Project Link', 'Add the deployed live URL inside PORTFOLIO_DATA.projects.', 'info');
+          });
+        }
+      });
+
+      qsa('[data-proj-id]', grid).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = PORTFOLIO_DATA.projects.find((p) => p.id === btn.dataset.projId);
+          if (!item) return;
+          openModal({
+            kicker: `${item.category} · ${item.year}`,
+            title: item.title,
+            bodyHTML: `
+              <div class="meta-line"><span>${escapeHTML(item.stack)}</span></div>
+              <p>${escapeHTML(item.summary)}</p>
+              <strong style="color:var(--indigo-950); font-size:13.5px;">Architecture Summary</strong>
+              <ul>${item.architecture.map((line) => `<li>${escapeHTML(line)}</li>`).join('')}</ul>
+              <strong style="color:var(--indigo-950); font-size:13.5px;">Measured Outcome</strong>
+              <p style="margin:0;">${escapeHTML(item.outcome)}</p>
+            `,
+            footerButtons: [
+              ...(item.repoUrl ? [{ label: 'Open Repository', variant: 'btn-primary', href: item.repoUrl, external: true }] : []),
+              { label: 'Close', variant: 'btn-outline' }
+            ]
+          });
+        });
+      });
+    }
+
+    function renderPublications() {
+      const listEl = qs('#publications-list');
+      const countEl = qs('#pub-count');
+      if (!listEl) return;
+
+      // STRICT FILTER: Completed, formally published works only.
+      const completed = PORTFOLIO_DATA.publications.filter(
+        (item) => item.status === 'published' && item.completed === true
+      );
+
+      if (countEl) countEl.textContent = `${completed.length} completed ${completed.length === 1 ? 'work' : 'works'} displayed`;
+
+      if (!completed.length) {
+        listEl.innerHTML = `<p style="padding-block:28px; color:var(--ink-600);">No completed published works configured yet. Add entries with <code>status: 'published'</code> and <code>completed: true</code> in <code>PORTFOLIO_DATA.publications</code>.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = completed.map((p) => `
+        <article class="paper-row">
+          <div class="paper-year">${escapeHTML(p.year)}</div>
+          <div class="paper-body">
+            <div class="meta-line">
+              <span style="color:var(--indigo-700); font-weight:600;">Published</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>${escapeHTML(p.venue)}</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span class="mono">DOI: ${escapeHTML(p.doi)}</span>
+            </div>
+            <h3 class="paper-title">${escapeHTML(p.title)}</h3>
+            <p class="paper-authors">${escapeHTML(p.authors)}</p>
+            <div class="paper-actions">
+              <button type="button" class="btn-text" data-abs-toggle="${escapeHTML(p.id)}" aria-expanded="false" aria-controls="abs-${escapeHTML(p.id)}">
+                Toggle Abstract
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <button type="button" class="btn-text" data-bibtex="${escapeHTML(p.id)}" style="color:var(--ink-700);">Copy BibTeX</button>
+              <a href="${escapeHTML(p.url)}" class="btn-text" data-paper-link="${escapeHTML(p.id)}" style="color:var(--ink-700);" ${p.url !== '#' ? 'target="_blank" rel="noopener noreferrer"' : ''}>View Paper</a>
+            </div>
+            <div class="paper-abstract-wrap" id="abs-${escapeHTML(p.id)}">
+              <div class="paper-abstract-inner">
+                <p class="paper-abstract">${escapeHTML(p.abstract)}</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      qsa('[data-abs-toggle]', listEl).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const wrap = qs(`#abs-${btn.dataset.absToggle}`);
+          if (!wrap) return;
+          const open = wrap.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(open));
+        });
+      });
+
+      qsa('[data-bibtex]', listEl).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = completed.find((p) => p.id === btn.dataset.bibtex);
+          if (!item) return;
+          openModal({
+            kicker: `Citation · ${item.year}`,
+            title: item.title,
+            bodyHTML: `<div class="modal-code-box">${escapeHTML(item.bibtex)}</div>`,
+            footerButtons: [
+              {
+                label: 'Copy BibTeX',
+                variant: 'btn-primary',
+                close: false,
+                onClick: () => copyToClipboard(item.bibtex, 'BibTeX copied', 'Citation is ready to paste into your reference manager.')
+              },
+              { label: 'Close', variant: 'btn-outline' }
+            ]
+          });
+        });
+      });
+
+      qsa('[data-paper-link]', listEl).forEach((a) => {
+        if (a.getAttribute('href') === '#') {
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast('Configurable DOI Link', 'Set the published paper URL inside PORTFOLIO_DATA.publications.', 'info');
+          });
+        }
+      });
+    }
+
+    /* Location Map Toggle */
+    let activeLocationKey = 'current';
+    let forceFallbackView = false;
+
+    function updateLocationView() {
+      const loc = PORTFOLIO_DATA.locations[activeLocationKey];
+      if (!loc) return;
+
+      const labelEl = qs('#addr-type-label');
+      const headEl = qs('#addr-heading');
+      const lineEl = qs('#addr-line');
+      const markEl = qs('#addr-landmark');
+      const coordsEl = qs('#addr-coords');
+      const mapsLink = qs('#open-maps-link');
+      const iframe = qs('#location-map-iframe');
+      const fallback = qs('#map-fallback');
+      const fTitle = qs('#fallback-title');
+      const fCoords = qs('#fallback-coords');
+      const toggleViewBtn = qs('#toggle-map-view-btn');
+
+      if (labelEl) labelEl.textContent = loc.label;
+      if (headEl) headEl.textContent = loc.heading;
+      if (lineEl) lineEl.textContent = loc.addressLine;
+      if (markEl) markEl.textContent = loc.landmark;
+      const formattedCoords = `${loc.lat.toFixed(4)}° N, ${loc.lng.toFixed(4)}° E`;
+      if (coordsEl) coordsEl.textContent = formattedCoords;
+      if (fTitle) fTitle.textContent = `${loc.label} — ${loc.heading}`;
+      if (fCoords) fCoords.textContent = formattedCoords;
+      if (mapsLink) mapsLink.href = loc.mapsUrl;
+
+      if (fallback) fallback.classList.toggle('is-visible', forceFallbackView);
+      if (toggleViewBtn) toggleViewBtn.textContent = forceFallbackView ? 'Show Embedded Map' : 'Coordinates View';
+
+      if (iframe && !forceFallbackView) {
+        try {
+          const src = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(loc.bbox)}&layer=mapnik&marker=${encodeURIComponent(loc.lat + ',' + loc.lng)}`;
+          if (iframe.getAttribute('src') !== src) iframe.setAttribute('src', src);
+        } catch (_) {
+          if (fallback) fallback.classList.add('is-visible');
+        }
+      }
+
+      qsa('[data-loc]').forEach((btn) => {
+        const isCurrent = btn.dataset.loc === activeLocationKey;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-selected', String(isCurrent));
+      });
+    }
+
+    function initLocation() {
+      qsa('[data-loc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeLocationKey = btn.dataset.loc === 'home' ? 'home' : 'current';
+          updateLocationView();
+          const loc = PORTFOLIO_DATA.locations[activeLocationKey];
+          showToast('Map Updated', `Showing ${loc.label}: ${loc.heading}.`, 'info');
+        });
+      });
+
+      const copyAddrBtn = qs('#copy-address-btn');
+      if (copyAddrBtn) {
+        copyAddrBtn.addEventListener('click', () => {
+          const loc = PORTFOLIO_DATA.locations[activeLocationKey];
+          copyToClipboard(
+            `${loc.label}: ${loc.addressLine} (${loc.lat.toFixed(4)}, ${loc.lng.toFixed(4)})`,
+            'Address copied',
+            `${loc.heading} copied to clipboard.`
+          );
+        });
+      }
+
+      const toggleMapBtn = qs('#toggle-map-view-btn');
+      if (toggleMapBtn) {
+        toggleMapBtn.addEventListener('click', () => {
+          forceFallbackView = !forceFallbackView;
+          updateLocationView();
+        });
+      }
+
+      updateLocationView();
+    }
+
+    /* WhatsApp Composer & Social Links */
+    function initContact() {
+      const nameInput = qs('#wa-name');
+      const topicSelect = qs('#wa-topic');
+      const slotSelect = qs('#wa-slot');
+      const msgInput = qs('#wa-message');
+      const previewEl = qs('#wa-preview');
+      const launchBtn = qs('#wa-launch-btn');
+      const copyBtn = qs('#wa-copy-btn');
+      const presetsWrap = qs('#wa-presets');
+      const socialsGrid = qs('#socials-grid');
+      const footerConnect = qs('#footer-connect-list');
+      const drawerWa = qs('#drawer-wa-link');
+
+      const buildComposedMessage = () => {
+        const name = (nameInput && nameInput.value.trim()) || 'a visitor';
+        const topic = (topicSelect && topicSelect.value) || 'General Inquiry';
+        const slot = (slotSelect && slotSelect.value) || 'Flexible';
+        const note = (msgInput && msgInput.value.trim()) || 'I would like to discuss details at your convenience.';
+        return `Assalamu Alaikum Abdul Razak,\n\nName: ${name}\nTrack: ${topic}\nPreferred Time: ${slot}\n\n${note}`;
+      };
+
+      const syncComposer = () => {
+        const composed = buildComposedMessage();
+        if (previewEl) previewEl.textContent = composed;
+        if (launchBtn) launchBtn.href = buildWhatsAppUrl(composed);
+      };
+
+      [nameInput, topicSelect, slotSelect, msgInput].forEach((el) => {
+        if (el) el.addEventListener('input', syncComposer);
+        if (el) el.addEventListener('change', syncComposer);
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          copyToClipboard(buildComposedMessage(), 'Message copied', 'Paste it directly into WhatsApp or keep it for reference.');
+        });
+      }
+
+      if (presetsWrap) {
+        presetsWrap.innerHTML = PORTFOLIO_DATA.whatsappPresets.map((p, idx) => `
+          <button type="button" class="preset-btn" data-preset-idx="${idx}" data-cursor="button">
+            <div>
+              <strong>${escapeHTML(p.title)}</strong>
+              <span>${escapeHTML(p.subtitle)}</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        `).join('');
+
+        qsa('[data-preset-idx]', presetsWrap).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const preset = PORTFOLIO_DATA.whatsappPresets[Number(btn.dataset.presetIdx)];
+            if (!preset) return;
+            if (topicSelect) topicSelect.value = preset.topic;
+            if (msgInput) msgInput.value = preset.message;
+            syncComposer();
+            showToast('Template Loaded', `${preset.title} added to the composer.`, 'success');
+          });
+        });
+      }
+
+      if (socialsGrid) {
+        socialsGrid.innerHTML = PORTFOLIO_DATA.socials.map((s) => `
+          <a href="${escapeHTML(s.url)}" class="social-card" target="_blank" rel="noopener noreferrer" data-cursor="link">
+            ${getSocialIcon(s.icon)}
+            <div>
+              <strong>${escapeHTML(s.name)}</strong>
+              <span>${escapeHTML(s.handle)}</span>
+            </div>
+          </a>
+        `).join('');
+      }
+
+      const defaultWaHref = buildWhatsAppUrl('Assalamu Alaikum Abdul Razak, I visited your portfolio and would like to connect.');
+      if (drawerWa) drawerWa.href = defaultWaHref;
+
+      if (footerConnect) {
+        footerConnect.innerHTML = [
+          `<li><a href="${escapeHTML(defaultWaHref)}" target="_blank" rel="noopener noreferrer">WhatsApp Consultation</a></li>`,
+          ...PORTFOLIO_DATA.socials.map((s) => `<li><a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.name)}</a></li>`)
+        ].join('');
+      }
+
+      syncComposer();
+    }
+
+    /* Drive Folder Copy Action */
+    function initDriveCopy() {
+      const btn = qs('#drive-copy-btn');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        copyToClipboard(
+          PORTFOLIO_DATA.profile.driveUrl,
+          'Drive folder link copied',
+          'Includes study notes, past papers, and the complete syllabus.'
+        );
+      });
+    }
+
+    /* =====================================================================
+       NAVIGATION, MOBILE DRAWER, SCROLL PROGRESS & BACK TO TOP
+       ===================================================================== */
+    function initNavigation() {
+      const header = qs('#site-header');
+      const progress = qs('#scroll-progress');
+      const backToTop = qs('#back-to-top');
+      const footerTopBtn = qs('#footer-top-btn');
+      const menuBtn = qs('#mobile-menu-btn');
+      const drawer = qs('#mobile-drawer');
+      const drawerBackdrop = qs('#drawer-backdrop');
+      const drawerClose = qs('#drawer-close-btn');
+
+      const setDrawerOpen = (open) => {
+        if (!drawer || !drawerBackdrop || !menuBtn) return;
+        drawer.classList.toggle('is-open', open);
+        drawerBackdrop.classList.toggle('is-open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        menuBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      };
+
+      if (menuBtn) menuBtn.addEventListener('click', () => setDrawerOpen(true));
+      if (drawerClose) drawerClose.addEventListener('click', () => setDrawerOpen(false));
+      if (drawerBackdrop) drawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+      qsa('.drawer-link', drawer).forEach((link) => {
+        link.addEventListener('click', () => setDrawerOpen(false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) {
+          setDrawerOpen(false);
+        }
+      });
+
+      const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (backToTop) backToTop.addEventListener('click', scrollToTop);
+      if (footerTopBtn) footerTopBtn.addEventListener('click', scrollToTop);
+
+      // Scroll-linked header chrome, progress bar & active nav tracking
+      const navLinks = qsa('.nav-link');
+      const sections = navLinks
+        .map((l) => qs(`#${l.dataset.nav}`))
+        .filter(Boolean);
+
+      let ticking = false;
+      const updateScroll = () => {
+        ticking = false;
+        const y = window.scrollY || 0;
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progress) progress.style.transform = `scaleX(${Math.min(1, Math.max(0, y / docH))})`;
+        if (header) header.classList.toggle('is-scrolled', y > 24);
+        if (backToTop) backToTop.classList.toggle('is-visible', y > 360);
+
+        let activeId = '';
+        for (const sec of sections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= 160 && rect.bottom > 160) {
+            activeId = sec.id;
+            break;
+          }
+        }
+        navLinks.forEach((l) => {
+          l.classList.toggle('is-active', l.dataset.nav === activeId);
+        });
+      };
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateScroll);
+        }
+      }, { passive: true });
+      updateScroll();
+    }
+
+    /* =====================================================================
+       HOOT GUIDE — INTERACTIVE ONBOARDING & TOUR WIDGET
+       ===================================================================== */
+    function initHootGuide() {
+      const trigger = qs('#hoot-trigger');
+      const panel = qs('#hoot-panel');
+      const closeBtn = qs('#hoot-close-btn');
+      const prevBtn = qs('#hoot-prev-btn');
+      const nextBtn = qs('#hoot-next-btn');
+      const stepTitle = qs('#hoot-step-title');
+      const stepText = qs('#hoot-step-text');
+      const counter = qs('#hoot-counter');
+      const drawerBtn = qs('#drawer-hoot-btn');
+      const footerBtn = qs('#footer-hoot-btn');
+
+      const steps = PORTFOLIO_DATA.hootSteps;
+      let isOpen = false;
+      let stepIdx = 0;
+
+      const clearTourHighlight = () => {
+        qsa('.is-tour-focus').forEach((el) => el.classList.remove('is-tour-focus'));
+      };
+
+      const renderStep = (scroll = true) => {
+        const s = steps[stepIdx];
+        if (!s) return;
+        if (stepTitle) stepTitle.textContent = s.title;
+        if (stepText) stepText.textContent = s.text;
+        if (counter) counter.textContent = `${stepIdx + 1} / ${steps.length}`;
+        if (prevBtn) prevBtn.disabled = stepIdx === 0;
+        if (nextBtn) nextBtn.textContent = stepIdx === steps.length - 1 ? 'Done' : 'Next';
+
+        clearTourHighlight();
+        const target = qs(s.selector);
+        if (target) {
+          target.classList.add('is-tour-focus');
+          if (scroll) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      const openGuide = (fromStart = false) => {
+        if (fromStart) stepIdx = 0;
+        isOpen = true;
+        if (panel) {
+          panel.classList.add('is-open');
+          panel.setAttribute('aria-hidden', 'false');
+        }
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        renderStep(true);
+      };
+
+      const closeGuide = (persistDismiss = true) => {
+        isOpen = false;
+        if (panel) {
+          panel.classList.remove('is-open');
+          panel.setAttribute('aria-hidden', 'true');
+        }
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        clearTourHighlight();
+        if (persistDismiss) safeStorageSet('abdul_razak_hoot_dismissed', '1');
+      };
+
+      if (trigger) trigger.addEventListener('click', () => (isOpen ? closeGuide(true) : openGuide(false)));
+      if (closeBtn) closeBtn.addEventListener('click', () => closeGuide(true));
+      if (drawerBtn) drawerBtn.addEventListener('click', () => {
+        const dc = qs('#drawer-close-btn');
+        if (dc) dc.click();
+        openGuide(true);
+      });
+      if (footerBtn) footerBtn.addEventListener('click', () => openGuide(true));
+
+      if (prevBtn) prevBtn.addEventListener('click', () => {
+        if (stepIdx > 0) { stepIdx -= 1; renderStep(true); }
+      });
+      if (nextBtn) nextBtn.addEventListener('click', () => {
+        if (stepIdx < steps.length - 1) {
+          stepIdx += 1;
+          renderStep(true);
+        } else {
+          closeGuide(true);
+          showToast('Tour Complete', 'Press G anytime to reopen Hoot Guide.', 'success');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+        if (typing) return;
+        if (modalBackdrop && modalBackdrop.classList.contains('is-open')) return;
+
+        if (e.key.toLowerCase() === 'g' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          e.preventDefault();
+          if (isOpen) closeGuide(true);
+          else openGuide(false);
+        } else if (isOpen && e.key === 'Escape') {
+          closeGuide(true);
+        } else if (isOpen && (e.key === 'ArrowRight' || e.key.toLowerCase() === 'j')) {
+          if (stepIdx < steps.length - 1) { stepIdx += 1; renderStep(true); }
+        } else if (isOpen && (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'k')) {
+          if (stepIdx > 0) { stepIdx -= 1; renderStep(true); }
+        }
+      });
+    }
+
+    /* =====================================================================
+       REVEAL TRANSITIONS (INTERSECTION OBSERVER)
+       ===================================================================== */
+    function initReveals() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = qsa('.reveal');
+      if (reduced || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-revealed'));
+        return;
+      }
+      document.documentElement.classList.add('js-ready');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+
+      items.forEach((el) => io.observe(el));
+    }
+
+    /* =====================================================================
+       DUAL-LAYER CUSTOM CURSOR + CURSOR-REACTIVE SVG CHARACTERS
+       ===================================================================== */
+    function initMotionAndCharacters() {
+      const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!finePointer || reduced) return;
+
+      const dot = qs('#cursor-dot');
+      const ring = qs('#cursor-ring');
+      if (dot && ring) document.body.classList.add('has-custom-cursor');
+
+      const trackNodes = qsa('.char-track').map((el) => ({
+        el,
+        mx: parseFloat(el.getAttribute('data-track-x') || '0'),
+        my: parseFloat(el.getAttribute('data-track-y') || '0'),
+        mr: parseFloat(el.getAttribute('data-track-rot') || '0')
+      }));
+
+      let targetX = window.innerWidth * 0.5;
+      let targetY = window.innerHeight * 0.4;
+      let ringX = targetX;
+      let ringY = targetY;
+      let normX = 0;
+      let normY = 0;
+      let curNX = 0;
+      let curNY = 0;
+      let cursorVisible = false;
+
+      const updateHoverState = (target) => {
+        if (!dot || !ring || !target) return;
+        const interactive = target.closest('a, button, select, input, textarea, [data-cursor="card"], [data-cursor="button"], [data-cursor="link"]');
+        ring.classList.toggle('is-hovering', Boolean(interactive));
+        const onDark = Boolean(target.closest('.dark-surface'));
+        ring.classList.toggle('is-on-dark', onDark);
+        dot.classList.toggle('is-on-dark', onDark);
+      };
+
+      window.addEventListener('pointermove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        normX = Math.max(-1, Math.min(1, (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1));
+        normY = Math.max(-1, Math.min(1, (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1));
+        if (!cursorVisible && dot && ring) {
+          cursorVisible = true;
+          dot.classList.add('is-visible');
+          ring.classList.add('is-visible');
+        }
+        updateHoverState(e.target);
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', () => {
+        cursorVisible = false;
+        if (dot) dot.classList.remove('is-visible');
+        if (ring) ring.classList.remove('is-visible');
+      });
+
+      window.addEventListener('pointerdown', () => {
+        if (ring) ring.classList.add('is-pressed');
+      }, { passive: true });
+      window.addEventListener('pointerup', () => {
+        if (ring) ring.classList.remove('is-pressed');
+      }, { passive: true });
+
+      // Smooth rAF loop (compositor transforms only)
+      const frame = () => {
+        ringX += (targetX - ringX) * 0.16;
+        ringY += (targetY - ringY) * 0.16;
+        curNX += (normX - curNX) * 0.08;
+        curNY += (normY - curNY) * 0.08;
+
+        if (dot && ring) {
+          dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+          ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+        }
+
+        for (let i = 0; i < trackNodes.length; i += 1) {
+          const n = trackNodes[i];
+          const tx = (curNX * n.mx).toFixed(2);
+          const ty = (curNY * n.my).toFixed(2);
+          if (n.mr) {
+            const rot = (curNX * n.mr).toFixed(2);
+            n.el.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg)`;
+          } else {
+            n.el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+          }
+        }
+        window.requestAnimationFrame(frame);
+      };
+      window.requestAnimationFrame(frame);
+    }
+
+    /* =====================================================================
+       BOOT SEQUENCE
+       ===================================================================== */
+    function boot() {
+      renderHero();
+      renderCSSPriorities();
+      renderCompulsory();
+      renderOptional();
+      renderTutoring();
+      renderProjects();
+      renderPublications();
+      initLocation();
+      initContact();
+      initDriveCopy();
+      initNavigation();
+      initHootGuide();
+      initReveals();
+      initMotionAndCharacters();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  })();
+  </script>
+</body>
+</html>
